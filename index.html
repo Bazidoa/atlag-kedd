@@ -60,7 +60,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 .dist{font:600 12px Inter;color:var(--mut)}
 .addr{color:var(--mut);font-size:13.5px;margin:4px 0 0}
 .note{font-size:13.5px;margin:6px 0 0}
-.mugi{display:inline-block;width:18px;height:20px;vertical-align:-5px;margin-right:6px}.mugi svg{width:18px;height:20px}#visreset.arm,#grpclear.arm{background:#fbe0dc;border-color:#c8372d;color:#9b2a1f}
+.mugi{display:inline-block;width:18px;height:20px;vertical-align:-5px;margin-right:6px}.mugi svg{width:18px;height:20px}#visreset.arm{background:#fbe0dc;border-color:#c8372d;color:#9b2a1f}
 .gpsbtn{width:34px;height:34px;display:grid;place-items:center;background:#fff;border:2px solid rgba(0,0,0,.2);border-radius:6px;cursor:pointer;padding:0;background-clip:padding-box}.gpsbtn svg{width:20px;height:20px}.gpsbtn.on{color:#1a73e8}.gpsbtn.follow{background:#1a73e8;color:#fff;border-color:#1a73e8}.gpsbtn.wait svg{animation:gpsp 1s infinite}@keyframes gpsp{50%{opacity:.3}}
 .gpsme{width:36px;height:36px;border-radius:50%;border:3px solid #1a73e8;box-sizing:border-box;overflow:hidden;background:#1a73e8;box-shadow:0 1px 6px rgba(0,0,0,.45)}.gpsme img{width:30px!important;height:30px!important;border-radius:50%;object-fit:cover;display:block}
 .gpsdot{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 4px rgba(0,0,0,.4)}
@@ -121,7 +121,6 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
     <button class="btn ghost" id="reset">Alapterv visszaállítása</button>
     <label id="grpname" style="display:none">Neved a térképen<input id="myname" type="text" maxlength="20" placeholder="pl. Bala"></label>
     <button class="btn ghost" id="myphoto" type="button" style="display:none"><span id="myphotoP"></span><span id="myphotoT">📷 Fotó</span></button><input id="photoin" type="file" accept="image/*" capture="user" hidden>
-    <button class="btn ghost" id="grpclear" style="display:none">Csoport helyadatainak törlése</button>
     <button class="btn ghost" id="visreset" title="Minden kerület kipipálásának törlése"><span class="mugi" aria-hidden="true"></span><span id="visresetT">Kipipálások törlése</span></button>
   </div>
   </div>
@@ -503,9 +502,6 @@ items.addEventListener('click',e=>{
  function toast2(m){const t=document.getElementById('gpstoast');if(!t)return;t.textContent=m;t.style.display='block';setTimeout(()=>{t.style.display='none'},4500)}
  setInterval(()=>{push(false);pull()},60000);pull();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();push(true)}});
- const gc=document.getElementById('grpclear');gc.style.display='';let tm=null;
- gc.addEventListener('click',async()=>{if(!gc.classList.contains('arm')){gc.classList.add('arm');gc.textContent='Biztos? Mindenki helyét és fotóját törli';clearTimeout(tm);tm=setTimeout(()=>{gc.classList.remove('arm');gc.textContent='Csoport helyadatainak törlése'},3500);return}
-  clearTimeout(tm);gc.classList.remove('arm');try{const r=await fetch(ROOM+'.json',{cache:'no-store'});const d=await r.json()||{};await Promise.all(Object.keys(d).map(id=>fetch(ROOM+'/'+id+'.json',{method:'DELETE'})));const rp=await fetch(PH+'.json?shallow=true',{cache:'no-store'});const dp=await rp.json()||{};await Promise.all(Object.keys(dp).map(id=>fetch(PH+'/'+id+'.json',{method:'DELETE'})));ls('kt-photo',null);ls('kt-pv',null);showMine();window.dispatchEvent(new Event('kt-photo'));for(const k in pcache)delete pcache[k]}catch(e){}gc.textContent='Törölve ✓';setTimeout(()=>{gc.textContent='Csoport helyadatainak törlése'},2000);pull()});
 })();
 items.addEventListener('change',e=>{
   if(e.target.dataset.vis){const k=e.target.dataset.vis;e.target.checked?VIS.add(k):VIS.delete(k);try{localStorage.setItem(VKEY,JSON.stringify([...VIS]))}catch(x){}render();if(e.target.checked&&nextIdx>=0){const el=document.getElementById('s'+nextIdx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
