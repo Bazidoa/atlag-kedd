@@ -127,13 +127,13 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- Adatok: stops.json, lines.json, tt-*.json, districts.json, streets.json (BKK-nyomvonalakból), danube.json (kerülethatárokból). Kerülethatárok: © OpenStreetMap közreműködők (ODbL), github.com/tamasmrton/bp_map. Menetrend: BKK GTFS. -->
-<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":6,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":103,"a":0,"b":4}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":17}],"w":[]},{"segs":[{"p":24,"a":2,"b":6},{"p":135,"a":10,"b":13}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[],"w":[]},{"segs":[],"w":[]}];</script>
+<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":27}],"w":[]},{"segs":[{"p":146,"a":2,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":17,"b":26}],"w":[]},{"segs":[{"p":202,"a":4,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":4,"b":13},{"p":430,"a":0,"b":4}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":66,"a":26,"b":28}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":8,"b":13}],"w":[]},{"segs":[{"p":169,"a":0,"b":2}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":17}],"w":[]},{"segs":[{"p":24,"a":2,"b":6},{"p":135,"a":10,"b":13}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[],"w":[]},{"segs":[],"w":[]}];</script>
 <script>
 function run(){
 const D=(a,b)=>[a*60,b*60];
 const STOPS=[
  {k:'XI',r:0,n:'Libella Kávézó',a:'1117 Budapest, Budafoki út 7. (Szent Gellért tér)',ll:[47.4826,19.0546],h:[D(8,25),D(8,25),D(8,25),D(8,25),D(8,25),D(16,25),null],note:'Rajt. Hétköznap reggel 8-tól nyitva, szombaton csak 16-tól, vasárnap zárva. A 133E busz a Szent Gellért térről indul Budafok felé.'},
- {k:'XXII',r:0,n:'Budatétény vasútállomás (Campona) környéke',z:1,a:'1222 Budapest, Nagytétényi út – Campona',ll:[47.4060,19.0150],note:'A 133E a Budatétény vasútállomás (Növény utca) megállóban tesz le, innen két perc. Csepelre a 138-as busz a Campona előtti végállomásról indul.'},
+ {k:'XXII',r:0,n:'Premium Restauranthouse',a:'1223 Budapest, Jókai Mór utca 2.',ll:[47.4104,19.0199],note:'A Nagytétényi út sarkán, a 133E a Jókai Mór utca megállóban tesz le, közvetlenül mellette. Nyitvatartást nem találtam.'},
  {k:'XXI',r:0,n:'Csepeli HÉV Söröző',a:'1214 Budapest, Völgy utca 1. (Csepel HÉV-végállomás mellett)',ll:[47.4206,19.0682],note:'Klasszikus HÉV-állomási söröző. Nyitvatartást nem találtam — B-terv: Szent Imre tér környéke.'},
  {k:'XX',r:0,n:'Café Florian',a:'1203 Budapest, Topánka utca 18. (Pesterzsébet)',ll:[47.4396,19.1046],note:'Kávézó, ahol alkoholt is szolgálnak fel. Legközelebbi megálló: Ady Endre utca (Topánka utca). Nyitvatartást nem találtam; a térképi pont közelítő.'},
  {k:'XXIII',r:0,n:'Texas Pub Soroksár',a:'1237 Budapest, Tartsay utca 52. (a Jahn Ferenc Kórházzal szemben)',ll:[47.4230,19.1314],note:'A kórház Soroksár felőli oldalán, a kerülethatár mellett — így nem kell kimenni Soroksár központjába. A térképi pont közelítő; nyitvatartást nem találtam, érdemes telefonon rákérdezni.'},
@@ -213,7 +213,7 @@ function plan(a,b,t0,day,buf){
 }
 
 // --- állapot
-const KEY='kt18-legs';
+const KEY='kt19-legs';
 let LEGS;try{LEGS=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(LEGS)||LEGS.length!==STOPS.length-1)LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LEGS))}catch(e){}};
