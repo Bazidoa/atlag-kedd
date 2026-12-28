@@ -276,7 +276,7 @@ const idx={};STOPS.forEach((s,i)=>idx[s.k]=i);
 let baseOp=.2;
 const fillL=L.geoJSON(window.DISTRICTS,{pane:'base0',interactive:false,style:f=>({stroke:false,fillColor:'#7d8792',fillOpacity:baseOp})}).addTo(map);
 // kipipált kerület: 30%-os zöld
-function paintDistricts(){fillL.eachLayer(l=>{const k=l.feature.properties.k,done=typeof VIS!=='undefined'&&VIS.has(k);l.setStyle(done?{fillColor:'#2f8a4a',fillOpacity:.3}:{fillColor:'#7d8792',fillOpacity:baseOp})})}
+function paintDistricts(){fillL.eachLayer(l=>{const k=l.feature.properties.k,done=typeof VIS!=='undefined'&&VIS.has(k);l.setStyle(done?{fillColor:'#2f8a4a',fillOpacity:.4}:{fillColor:'#7d8792',fillOpacity:baseOp})})}
 const bordL=L.geoJSON(window.DISTRICTS,{style:{color:'#1c2630',weight:3,opacity:.7,fillOpacity:0},
   onEachFeature:(f,l)=>{const i=idx[f.properties.k];
     l.bindTooltip(()=>`<b>${esc(f.properties.k)}. kerület</b> · ${i+1}. megálló<br>${esc(STOPS[i].n)}<br>${SIM?hm(SIM.stops[i].arr):''}`,{sticky:true});
