@@ -96,7 +96,6 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <header id="hdr">
   <div class="hrow"><h1>Átlag Kedd</h1><button class="btn ghost" id="hdrtoggle" aria-expanded="true">Beállítások elrejtése ▲</button></div>
   <div id="hbody">
-  <p>Valódi BKK-menetrend alapján: a lap kiszámolja, melyik járat mikor indul, és pontosan mikor értek a következő kocsmába. Minden jármű és séta átállítható.</p>
   <div class="ctrl">
     <label>Indulás<input id="start" type="time" value="09:00"></label>
     <label>Perc / kocsma<input id="stay" type="number" min="5" max="60" value="15"></label>
@@ -107,8 +106,6 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
       </select></label>
     <label>Átszállási tartalék (p)<input id="buf" type="number" min="0" max="10" value="1"></label>
     <button class="btn ghost" id="walkedit">Séták szerkesztése a térképen</button>
-    <button class="btn" id="kml" style="display:none">KML letöltése</button>
-    <button class="btn ghost" id="copy">Menetrend másolása</button>
     <button class="btn ghost" id="reset">Alapterv visszaállítása</button>
   </div>
   </div>
@@ -291,7 +288,7 @@ const LC=L.control.layers(null,{'Utcák (BKK-vonalak mentén)':streetsL,'Duna':d
    const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap közreműködők'});
    LC.addBaseLayer(esri,'Esri utcatérkép');LC.addBaseLayer(osm,'OpenStreetMap');
    [streetsL,danubeL,stopsOn].forEach(l=>map.removeLayer(l));fillL.setStyle({fillOpacity:.14});
-   document.getElementById('kml').style.display='';};
+};
  pr.src=ESRI.replace('{z}','11').replace('{y}','716').replace('{x}','1132');}
 function slice(pi,a,b){const p=P[pi],d0=p.d[a],d1=p.d[b],g=p.g,out=[sll(p.s[a])];for(const q of g){if(q[2]>d0&&q[2]<d1)out.push([q[0],q[1]])}out.push(sll(p.s[b]));return out}
 let walkEdit=false;
@@ -411,24 +408,13 @@ items.addEventListener('change',e=>{
 });
 ['start','stay','day','buf'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 const hdr=document.getElementById('hdr'),ht=document.getElementById('hdrtoggle');
-const setHdr=min=>{hdr.classList.toggle('min',min);ht.textContent=min?'Beállítások ▼':'Beállítások elrejtése ▲';ht.setAttribute('aria-expanded',String(!min));try{localStorage.setItem('kt-hdrmin',min?'1':'')}catch(e){}setTimeout(()=>map.invalidateSize(),50)};
+const setHdr=min=>{hdr.classList.toggle('min',min);ht.textContent=min?'Beállítások ▼':'Beállítások elrejtése ▲';ht.setAttribute('aria-expanded',String(!min));try{localStorage.setItem('kt-hdr',min?'min':'open')}catch(e){}setTimeout(()=>map.invalidateSize(),50)};
 ht.addEventListener('click',()=>setHdr(!hdr.classList.contains('min')));
-try{if(localStorage.getItem('kt-hdrmin'))setHdr(true)}catch(e){}
+{let st=null;try{st=localStorage.getItem('kt-hdr')}catch(e){}setHdr(st!=='open')}
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
 document.getElementById('walkedit').addEventListener('click',e=>{walkEdit=!walkEdit;e.target.classList.toggle('on',walkEdit);document.getElementById('editbanner').style.display=walkEdit?'block':'none';document.getElementById('map').classList.toggle('editing',walkEdit);drawRoute()});
 document.getElementById('reset').addEventListener('click',()=>{LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));save();render();toast('Alapterv visszaállítva')});
-document.getElementById('kml').addEventListener('click',()=>{
-  const x=esc;let pm='';
-  STOPS.forEach((s,i)=>{pm+=`<Placemark><name>${i+1}. ${x(s.k)} – ${x(s.n)}</name><description>${x(hm(SIM.stops[i].arr)+' · '+s.a)}</description><Point><coordinates>${s.ll[1]},${s.ll[0]},0</coordinates></Point></Placemark>`});
-  const line=(pts,name,col)=>`<Placemark><name>${x(name)}</name><Style><LineStyle><color>ff${col.slice(5,7)}${col.slice(3,5)}${col.slice(1,3)}</color><width>4</width></LineStyle></Style><LineString><coordinates>${pts.map(p=>p[1]+','+p[0]+',0').join(' ')}</coordinates></LineString></Placemark>`;
-  SIM.legs.forEach((lg,li)=>lg.steps.forEach(st=>{if(st.walk)pm+=line(walkPts(li,st.j),'séta','#444444');else pm+=line(slice(st.g.p,st.g.a,st.g.b),plabel(st.g.p)+' '+hm(st.dep),P[st.g.p].c)}));
-  const kml=`<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>23 kerület kocsmatúra</name>${pm}</Document></kml>`;
-  try{const b=new Blob([kml],{type:'application/vnd.google-earth.kml+xml'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kerulet-kocsmatura.kml';document.body.appendChild(a);a.click();a.remove();toast('KML letöltve — My Maps: Új térkép → Importálás')}catch(e){toast('A letöltés itt nem engedélyezett')}
-});
-document.getElementById('copy').addEventListener('click',async()=>{
-  let txt='';STOPS.forEach((s,i)=>{txt+=`${hm(SIM.stops[i].arr)}  ${s.k}. ker – ${s.n}\n`;if(i<STOPS.length-1){const lg=SIM.legs[i];txt+=`   indulás ${hm(lg.leave)}\n`;lg.steps.forEach(st=>{if(st.ride){const p=P[st.g.p];txt+=`   ${hm(st.dep)} ${plabel(st.g.p)} ${S[p.s[st.g.a]][0]} → ${S[p.s[st.g.b]][0]} ${hm(st.arr)}\n`}})}});
-  try{await navigator.clipboard.writeText(txt);toast('Menetrend a vágólapon')}catch(e){toast('Másolás nem sikerült')}
-});
+
 window.__plan=plan;window.__P=P;window.__S=S;window.__STOPS=STOPS;window.__LEGS=()=>LEGS;window.__SIM=()=>SIM;
 render();
 }
