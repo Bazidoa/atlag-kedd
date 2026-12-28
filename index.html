@@ -125,7 +125,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- Adatok: stops.json, lines.json, tt-*.json, districts.json, streets.json (BKK-nyomvonalakból), danube.json (kerülethatárokból). Kerülethatárok: © OpenStreetMap közreműködők (ODbL), github.com/tamasmrton/bp_map. Menetrend: BKK GTFS. -->
-<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":6,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":103,"a":0,"b":4}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":18}],"w":[]},{"segs":[{"p":66,"a":19,"b":24},{"p":226,"a":20,"b":24}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[{"p":6,"a":7,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
+<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":6,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":103,"a":0,"b":4}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":17}],"w":[]},{"segs":[{"p":24,"a":2,"b":6},{"p":135,"a":10,"b":13}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":596,"a":12,"b":14}],"w":[]},{"segs":[{"p":6,"a":7,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
 <script>
 function run(){
 const D=(a,b)=>[a*60,b*60];
@@ -147,7 +147,7 @@ const STOPS=[
  {k:'I',r:1,n:'Mátra Borozó',a:'1011 Budapest, Corvin tér 1. (Fő utca)',ll:[47.5041,19.0391],h:[null,D(15,24),D(12,24),D(12,24),D(12,24),D(15,24),null],note:'Vasárnap és hétfőn zárva — akkor keress helyet a Batthyány tér környékén.'},
  {k:'IX',r:1,n:'Élesztőház',a:'1094 Budapest, Tűzoltó utca 22.',ll:[47.4842,19.0738],h:[D(15,25),D(15,26),D(15,26),D(15,27),D(15,27),D(15,27),D(15,25)],note:'Kézműves-sör központ, sok csap. Csak 15 órától nyit.'},
  {k:'X',r:1,n:'Szöglet Presszó',a:'1101 Budapest, Könyves Kálmán körút 17. (Népliget M mellett)',ll:[47.4757,19.1003],note:'Presszó a Népligeti metró- és buszállomásnál. Innen az 1-es villamos visz tovább Zuglóba. Nyitvatartást nem találtam.'},
- {k:'XIV',r:1,n:'Tücsök Sörkert',a:'1143 Budapest, Stefánia út 29.',ll:[47.5066,19.0985],h:[D(11,23),D(11,23),D(11,23),D(11,23),D(11,25),D(12,25),D(12,25)],note:'Kertes kocsma szerb konyhával. H–Cs zárás a forrásban elírt, 23 órát feltételeztem.'},
+ {k:'XIV',r:1,n:'Stifler Garden',a:'1143 Budapest, Stefánia út 1. (Sportaréna mellett)',ll:[47.5027,19.1042],note:'Étterem-kert a Papp László Sportaréna mellett, több terasszal. Kb. 5 perc séta az 1-es villamos Puskás Ferenc Stadion megállójától. Nyitvatartást nem találtam.',alt:{n:'Tücsök Sörkert',a:'1143 Budapest, Stefánia út 29.',ll:[47.5066,19.0985],h:'kedden 11–23',note:'Kertes kocsma szerb konyhával, kb. 700 m-re a Stifler Gardentől a Stefánia úton.'}},
  {k:'XIII',r:1,n:'Megálló',a:'1132 Budapest, Váci út 34. (Lehel tér)',ll:[47.5180,19.0620],h:[D(12,25),D(12,25),D(12,26),D(12,26),D(12,26),D(12,26),D(12,24)]},
  {k:'V',r:2,n:'Ibolya Espresso',a:'1053 Budapest, Ferenciek tere 5.',ll:[47.4935,19.0560],h:[D(11,24),D(11,24),D(11,24.5),D(11,25),D(11,26),D(11,24.5),D(11,24)],note:'1968 óta működő retró presszó-söröző.'},
  {k:'VI',r:2,n:'Kiadó Kocsma',a:'1066 Budapest, Jókai tér 3.',ll:[47.5045,19.0612]},
@@ -211,7 +211,7 @@ function plan(a,b,t0,day,buf){
 }
 
 // --- állapot
-const KEY='kt15-legs';
+const KEY='kt16-legs';
 let LEGS;try{LEGS=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(LEGS)||LEGS.length!==STOPS.length-1)LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LEGS))}catch(e){}};
