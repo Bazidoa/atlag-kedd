@@ -123,7 +123,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- Adatok: stops.json, lines.json, tt-*.json, districts.json, streets.json (BKK-nyomvonalakból), danube.json (kerülethatárokból). Kerülethatárok: © OpenStreetMap közreműködők (ODbL), github.com/tamasmrton/bp_map. Menetrend: BKK GTFS. -->
-<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":20}],"w":[]},{"segs":[{"p":414,"a":0,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":14}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":66,"a":26,"b":28}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":18}],"w":[]},{"segs":[{"p":66,"a":19,"b":24},{"p":226,"a":20,"b":24}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[{"p":6,"a":7,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
+<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":6,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":14}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":66,"a":26,"b":28}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":18}],"w":[]},{"segs":[{"p":66,"a":19,"b":24},{"p":226,"a":20,"b":24}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[{"p":6,"a":7,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
 <script>
 function run(){
 const D=(a,b)=>[a*60,b*60];
@@ -136,7 +136,7 @@ const STOPS=[
  {k:'XIX',r:0,n:'Kispest, Kossuth tér környéke',z:1,a:'Üllői út – Kossuth tér (50-es villamos megálló)',ll:[47.4578,19.1452],note:'Alternatíva: Wekerle Söröző, Kós Károly tér (10 perc séta a Határ úttól).'},
  {k:'XVIII',r:0,n:'St. Lőrinc Sörkert',a:'1183 Budapest, Balassa Bálint utca 2–10. (Lőrinc piac, Szarvas csárda tér)',ll:[47.4410,19.1858],h:[D(6,23),D(6,23),D(6,23),D(6,23),D(6,27),D(6,27),D(10,23)],note:'Régi lőrinci törzshely a Szent Lőrinc piac Üllői út felőli oldalán, terasszal, csocsóval, darts-szal. Az 50-es villamos megállója mellett.'},
  {k:'XVII',r:0,n:'Újlak Söröző',a:'1173 Budapest, Újlak utca 7. (Bakancsos utca megálló mellett)',ll:[47.4818,19.2429],note:'Közvetlenül a Bakancsos utca megálló mellett: ide érkeztek a 198-assal, és innen indul a 46-os is Cinkota felé. Nyitvatartást nem találtam.'},
- {k:'XVI',r:0,n:'Cinkota, HÉV-állomás környéke',z:1,a:'Cinkota H8/H9 HÉV – Batthyány Ilona utca',ll:[47.5193,19.2180],note:'A 46-os busz megáll a Cinkota H megállóban.'},
+ {k:'XVI',r:0,n:'Kalóz Burger & More',a:'1162 Budapest, Hermina Sport- és Szabadidőpark (Szlovák út, Állás utca)',ll:[47.5299,19.1944],note:'Az Állás utca buszmegállótól kb. 60 m, a Szilas-patak menti parkban. Főleg kültéri ülőhelyek, néhány fedett asztallal – télen érdemes előtte rákérdezni, nyitva vannak-e. Nyitvatartást nem találtam.'},
  {k:'XV',r:0,n:'Újpalota, Nyírpalota út környéke',z:1,a:'Nyírpalota út – Fő tér',ll:[47.5468,19.1424],note:'A 46-os busz végállomása.'},
  {k:'IV',r:0,n:'Központ Bisztró',a:'1042 Budapest, Szent István tér 1. (Újpest-Központ M)',ll:[47.5598,19.0925],h:[D(8,22),D(8,22),D(8,22),D(8,22),D(8,24),D(10,24),D(10,22)],note:'Inkább bisztró, de csapolt sör van. A nyitvatartás régebbi forrásból — a hely 2025 végén új üzemeltetőhöz került.'},
  {k:'III',r:0,n:'Kis Dreher Söröző',a:'Harrer Pál utca, Óbuda (Fő tér mellett)',ll:[47.5398,19.0447],note:'Apró, télen-nyáron működő kocsma a Fő tér mellett.'},
@@ -209,7 +209,7 @@ function plan(a,b,t0,day,buf){
 }
 
 // --- állapot
-const KEY='kt11-legs';
+const KEY='kt12-legs';
 let LEGS;try{LEGS=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(LEGS)||LEGS.length!==STOPS.length-1)LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LEGS))}catch(e){}};
