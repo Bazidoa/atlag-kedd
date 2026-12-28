@@ -60,6 +60,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 .dist{font:600 12px Inter;color:var(--mut)}
 .addr{color:var(--mut);font-size:13.5px;margin:4px 0 0}
 .note{font-size:13.5px;margin:6px 0 0}
+.mugi{display:inline-block;width:18px;height:20px;vertical-align:-5px;margin-right:6px}.mugi svg{width:18px;height:20px}#visreset.arm{background:#fbe0dc;border-color:#c8372d;color:#9b2a1f}
 .alt{margin-top:8px;padding:7px 10px;border:1px dashed #b9a66a;border-radius:9px;background:#fbf7ea;font-size:13px}.alt b{font:700 13px Archivo}.alt .addr{margin:2px 0 0;font-size:12.5px}
 .pin.b{background:#fff!important;color:#6b5d36;border:2px dashed #6b5d36;width:24px;height:24px;font-size:10px}
 .st{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:99px;margin-top:6px}
@@ -109,6 +110,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
     <label>Átszállási tartalék (p)<input id="buf" type="number" min="0" max="10" value="1"></label>
     <button class="btn ghost" id="walkedit">Séták szerkesztése a térképen</button>
     <button class="btn ghost" id="reset">Alapterv visszaállítása</button>
+    <button class="btn ghost" id="visreset" title="Minden kerület kipipálásának törlése"><span class="mugi" aria-hidden="true"></span><span id="visresetT">Kipipálások törlése</span></button>
   </div>
   </div>
   <div class="sum" id="sum"></div>
@@ -404,6 +406,10 @@ items.addEventListener('click',e=>{
   const del=e.target.closest('[data-del]');if(del){const sg=del.closest('.seg');LEGS[+sg.dataset.li].segs.splice(+sg.dataset.j,1);LEGS[+sg.dataset.li].w=[];save();render();return}
   if(e.target.closest('a,select,button,.ed,.vis'))return;const a=e.target.closest('.stop');if(a){const i=+a.dataset.i;if(i<STOPS.length-1){legOpen.has(i)?legOpen.delete(i):legOpen.add(i);render()}select(i,false)}
 });
+(()=>{const b=document.getElementById('visreset'),t=document.getElementById('visresetT');if(!b)return;b.querySelector('.mugi').innerHTML=MUG1;let tm=null;
+ b.addEventListener('click',()=>{if(!VIS.size){t.textContent='Nincs mit törölni';clearTimeout(tm);tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800);return}
+  if(!b.classList.contains('arm')){b.classList.add('arm');t.textContent='Biztos? Kattints újra';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('arm');t.textContent='Kipipálások törlése'},3500);return}
+  clearTimeout(tm);b.classList.remove('arm');VIS.clear();try{localStorage.setItem(VKEY,JSON.stringify([]))}catch(x){}render();t.textContent='Törölve ✓';tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800)})})();
 items.addEventListener('change',e=>{
   if(e.target.dataset.vis){const k=e.target.dataset.vis;e.target.checked?VIS.add(k):VIS.delete(k);try{localStorage.setItem(VKEY,JSON.stringify([...VIS]))}catch(x){}render();if(e.target.checked&&nextIdx>=0){const el=document.getElementById('s'+nextIdx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const sg=e.target.closest('.seg');if(!sg)return;const li=+sg.dataset.li,j=+sg.dataset.j,g=LEGS[li].segs[j],f=e.target.dataset.f,v=+e.target.value;
