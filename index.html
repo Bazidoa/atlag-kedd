@@ -123,7 +123,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- Adatok: stops.json, lines.json, tt-*.json, districts.json, streets.json (BKK-nyomvonalakból), danube.json (kerülethatárokból). Kerülethatárok: © OpenStreetMap közreműködők (ODbL), github.com/tamasmrton/bp_map. Menetrend: BKK GTFS. -->
-<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":20}],"w":[]},{"segs":[{"p":335,"a":14,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":8,"b":32}],"w":[]},{"segs":[{"p":473,"a":12,"b":20}],"w":[]},{"segs":[{"p":414,"a":0,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":14}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":66,"a":26,"b":28}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":16},{"p":111,"a":8,"b":13}],"w":[]},{"segs":[{"p":305,"a":2,"b":6},{"p":66,"a":14,"b":18}],"w":[]},{"segs":[{"p":118,"a":3,"b":11}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[{"p":6,"a":8,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
+<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":20}],"w":[]},{"segs":[{"p":335,"a":14,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":8,"b":32}],"w":[]},{"segs":[{"p":101,"a":15,"b":30},{"p":271,"a":16,"b":19}],"w":[]},{"segs":[{"p":289,"a":9,"b":17},{"p":334,"a":0,"b":5},{"p":454,"a":4,"b":7}],"w":[]},{"segs":[{"p":473,"a":20,"b":52}],"w":[]},{"segs":[{"p":430,"a":4,"b":14}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":66,"a":26,"b":28}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":169,"a":0,"b":2}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":2,"a":5,"b":8},{"p":116,"a":19,"b":24}],"w":[]},{"segs":[{"p":66,"a":19,"b":24},{"p":226,"a":20,"b":24}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":74,"a":1,"b":4}],"w":[]},{"segs":[{"p":82,"a":7,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
 <script>
 function run(){
 const D=(a,b)=>[a*60,b*60];
@@ -136,6 +136,7 @@ const STOPS=[
  {k:'XIX',r:0,n:'Kispest, Kossuth tér környéke',z:1,a:'Üllői út – Kossuth tér (50-es villamos megálló)',ll:[47.4578,19.1452],note:'Alternatíva: Wekerle Söröző, Kós Károly tér (10 perc séta a Határ úttól).'},
  {k:'XVIII',r:0,n:'Pestszentlőrinc, Szarvas csárda tér környéke',z:1,a:'Üllői út – Szarvas csárda tér (50-es villamos)',ll:[47.4410,19.1858],note:'Lőrinc központja, az 50-es villamos megállójánál.'},
  {k:'XVII',r:0,n:'Rákosmenti Serház',a:'1173 Budapest, Ferihegyi út 172.',ll:[47.4838,19.2392],note:'A térképi pont csak közelítő (a Ferihegyi út déli része). Kézműves söröző egy régi parasztházban, jó hely egy ebédszünetre. Délben lehet, hogy még zárva — ellenőrizd; B-terv: Rákoskeresztúr városközpont.'},
+ {k:'X',r:1,n:'Hangulat borozó',a:'1108 Budapest, Kada utca 135. (a térképi pont közelítő, a Kada utca Maglódi út felőli végén)',ll:[47.4812,19.1562],h:[D(13,22),D(13,22),D(13,22),D(13,22),D(13,22),D(13,22),D(7,15)],note:'Kőbánya rejtett kincse, igazi régi kocsma. 13 órától nyit (vasárnap 7–15). A pontos helyet érdemes ellenőrizni a keresőlinken.'},
  {k:'XVI',r:0,n:'Cinkota, HÉV-állomás környéke',z:1,a:'Cinkota H8/H9 HÉV – Batthyány Ilona utca',ll:[47.5193,19.2180],note:'A 46-os busz megáll a Cinkota H megállóban.'},
  {k:'XV',r:0,n:'Újpalota, Nyírpalota út környéke',z:1,a:'Nyírpalota út – Fő tér',ll:[47.5468,19.1424],note:'A 46-os busz végállomása.'},
  {k:'IV',r:0,n:'Központ Bisztró',a:'1042 Budapest, Szent István tér 1. (Újpest-Központ M)',ll:[47.5598,19.0925],h:[D(8,22),D(8,22),D(8,22),D(8,22),D(8,24),D(10,24),D(10,22)],note:'Inkább bisztró, de csapolt sör van. A nyitvatartás régebbi forrásból — a hely 2025 végén új üzemeltetőhöz került.'},
@@ -144,7 +145,6 @@ const STOPS=[
  {k:'XII',r:0,n:'Tik-Tak Presszó',a:'1126 Budapest, Böszörményi út 17/c',ll:[47.5003,19.0168],h:Array(7).fill(D(9,22)),note:'Olcsó csapolt sör, öreg presszóhangulat, a Déli pályaudvartól pár perc.'},
  {k:'I',r:1,n:'Mátra Borozó',a:'1011 Budapest, Corvin tér 1. (Fő utca)',ll:[47.5041,19.0391],h:[null,D(15,24),D(12,24),D(12,24),D(12,24),D(15,24),null],note:'Vasárnap és hétfőn zárva — akkor keress helyet a Batthyány tér környékén.'},
  {k:'IX',r:1,n:'Élesztőház',a:'1094 Budapest, Tűzoltó utca 22.',ll:[47.4842,19.0738],h:[D(15,25),D(15,26),D(15,26),D(15,27),D(15,27),D(15,27),D(15,25)],note:'Kézműves-sör központ, sok csap. Csak 15 órától nyit.'},
- {k:'X',r:1,n:'Kőbánya, Liget tér környéke',z:1,a:'Liget tér – Kőbánya alsó vasútállomás (Szent László tér közelében)',ll:[47.4822,19.1300],note:'Alternatíva: Hangulat borozó, Kada utca 135. (13–22 óráig).'},
  {k:'XIV',r:1,n:'Tücsök Sörkert',a:'1143 Budapest, Stefánia út 29.',ll:[47.5066,19.0985],h:[D(11,23),D(11,23),D(11,23),D(11,23),D(11,25),D(12,25),D(12,25)],note:'Kertes kocsma szerb konyhával. H–Cs zárás a forrásban elírt, 23 órát feltételeztem.'},
  {k:'XIII',r:1,n:'Megálló',a:'1132 Budapest, Váci út 34. (Lehel tér)',ll:[47.5180,19.0620],h:[D(12,25),D(12,25),D(12,26),D(12,26),D(12,26),D(12,26),D(12,24)]},
  {k:'V',r:2,n:'Ibolya Espresso',a:'1053 Budapest, Ferenciek tere 5.',ll:[47.4935,19.0560],h:[D(11,24),D(11,24),D(11,24.5),D(11,25),D(11,26),D(11,24.5),D(11,24)],note:'1968 óta működő retró presszó-söröző.'},
@@ -209,7 +209,7 @@ function plan(a,b,t0,day,buf){
 }
 
 // --- állapot
-const KEY='kt6-legs';
+const KEY='kt7-legs';
 let LEGS;try{LEGS=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(LEGS)||LEGS.length!==STOPS.length-1)LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LEGS))}catch(e){}};
