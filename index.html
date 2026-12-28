@@ -70,6 +70,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 .mate{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Archivo,sans-serif;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}.mate.old{opacity:.45}
 #myphotoP img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:6px}.mate.ph{overflow:hidden;box-sizing:border-box}.mate img{width:24px!important;height:24px!important;border-radius:50%;object-fit:cover;display:block}.mate.ph{border-width:3px;border-style:solid}#nameask .ph{font:600 13px Inter;background:#eef1f4;color:#14212e;margin-right:6px}#nameask .prev img{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-left:6px}
 #nameask{position:absolute;inset:0;z-index:1300;background:rgba(20,33,46,.45);display:none;place-items:center}#nameask form{background:#fff;border-radius:12px;padding:16px;width:min(300px,86%);font:14px Inter,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)}#nameask input{width:100%;box-sizing:border-box;font:16px Inter;padding:8px;margin:8px 0 10px;border:1px solid #bbb;border-radius:8px}#nameask button{font:700 14px Inter;padding:8px 14px;border-radius:8px;border:0;background:#0b3a5c;color:#fff}
+.matepop .leaflet-popup-content{margin:10px 26px 10px 12px}.pcard{display:flex;gap:10px;align-items:center;font:13px Inter,sans-serif;min-width:150px}.pcard b{font:700 14px Archivo,sans-serif}.pav{width:40px;height:40px;flex:none;border-radius:50%;border:3px solid;box-sizing:border-box;overflow:hidden;display:grid;place-items:center;color:#fff;font:700 14px Archivo}.pav img{width:34px!important;height:34px!important;object-fit:cover;border-radius:50%;display:block}.pbeer{font:700 15px Inter;margin-top:2px}.pbar{height:6px;background:#eee9dc;border-radius:3px;margin-top:4px;overflow:hidden;width:130px}.pbar i{display:block;height:100%;background:#f2a516}.page{font-size:11.5px;color:#6b7580;margin-top:4px}
 .alt{margin-top:8px;padding:7px 10px;border:1px dashed #b9a66a;border-radius:9px;background:#fbf7ea;font-size:13px}.alt b{font:700 13px Archivo}.alt .addr{margin:2px 0 0;font-size:12.5px}
 .pin.b{background:#fff!important;color:#6b5d36;border:2px dashed #6b5d36;width:24px;height:24px;font-size:10px}
 .st{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:99px;margin-top:6px}
@@ -420,12 +421,12 @@ items.addEventListener('click',e=>{
 (()=>{const b=document.getElementById('visreset'),t=document.getElementById('visresetT');if(!b)return;b.querySelector('.mugi').innerHTML=MUG1;let tm=null;
  b.addEventListener('click',()=>{if(!VIS.size){t.textContent='Nincs mit törölni';clearTimeout(tm);tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800);return}
   if(!b.classList.contains('arm')){b.classList.add('arm');t.textContent='Biztos? Kattints újra';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('arm');t.textContent='Kipipálások törlése'},3500);return}
-  clearTimeout(tm);b.classList.remove('arm');VIS.clear();try{localStorage.setItem(VKEY,JSON.stringify([]))}catch(x){}render();t.textContent='Törölve ✓';tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800)})})();
+  clearTimeout(tm);b.classList.remove('arm');VIS.clear();try{localStorage.setItem(VKEY,JSON.stringify([]))}catch(x){}window.dispatchEvent(new Event('kt-vis'));render();t.textContent='Törölve ✓';tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800)})})();
 /* ---- GPS: saját pozíció ---- */
 (()=>{const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>';
  const toastEl=document.createElement('div');toastEl.id='gpstoast';document.getElementById('map').appendChild(toastEl);let tt=null;
  const toast=(m,ms=4500)=>{toastEl.textContent=m;toastEl.style.display='block';clearTimeout(tt);tt=setTimeout(()=>{toastEl.style.display='none'},ms)};
- map.createPane('gps');map.getPane('gps').style.zIndex=640;map.getPane('gps').style.pointerEvents='none';
+ map.createPane('gps');map.getPane('gps').style.zIndex=640;
  let watch=null,want=false,follow=false,pos=null,dot=null,acc=null,btn=null,first=true;
  const ky=111320,kx=111320*Math.cos(47.5*Math.PI/180),dist=(a,b)=>Math.hypot((a[0]-b[0])*ky,(a[1]-b[1])*kx);
  const fmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
@@ -437,7 +438,7 @@ items.addEventListener('click',e=>{
  function meIcon(){let p=null;try{p=localStorage.getItem('kt-photo')}catch(e){}return p?L.divIcon({className:'',html:'<div class="gpsme"><img src="'+p+'" alt=""></div>',iconSize:[36,36],iconAnchor:[18,18]}):L.divIcon({className:'',html:'<div class="gpsdot"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
  window.addEventListener('kt-photo',()=>{if(dot)dot.setIcon(meIcon())});
  function onPos(p){const ll=[p.coords.latitude,p.coords.longitude],a=p.coords.accuracy||0;if(!pos&&toastEl.textContent.startsWith('Helymeg')){toastEl.style.display='none'}pos={ll,acc:a};
-  if(!dot){dot=L.marker(ll,{pane:'gps',interactive:false,keyboard:false,icon:meIcon()}).addTo(map);acc=L.circle(ll,{pane:'gps',radius:a,color:'#1a73e8',weight:1,opacity:.5,fillColor:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(map)}
+  if(!dot){dot=L.marker(ll,{pane:'gps',keyboard:false,icon:meIcon()}).addTo(map);dot.bindPopup(()=>window.__meCard?window.__meCard():`<div class="pcard"><div><div class="pbeer">🍺 ${VIS.size} / ${STOPS.length} sör</div></div></div>`,{offset:[0,-14],className:'matepop'});acc=L.circle(ll,{pane:'gps',radius:a,color:'#1a73e8',weight:1,opacity:.5,fillColor:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(map)}
   else{dot.setLatLng(ll);acc.setLatLng(ll).setRadius(a)}
   if(follow){if(first){map.setView(ll,Math.max(map.getZoom(),16));first=false}else map.panTo(ll,{animate:true})}
   if(a>150&&first===false&&!onPos.warned){onPos.warned=1;toast('A helyadat még pontatlan (±'+Math.round(a)+' m), pár másodperc múlva pontosodik.')}
@@ -483,20 +484,24 @@ items.addEventListener('click',e=>{
  const col=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return COLS[h%COLS.length]};
  const ini=n=>{const p=(n||'?').trim().split(/\s+/);return((p[0]||'?')[0]+(p[1]?p[1][0]:(p[0][1]||''))).toUpperCase()};
  const ago=ms=>{const m=Math.round(ms/60000);return m<1?'most':m<60?m+' perce':Math.floor(m/60)+' órája'};
+ const TOT=STOPS.length;
+ const cardHTML=(name,av,b,age)=>{b=Math.max(0,Math.min(TOT,b|0));return `<div class="pcard">${av}<div><b>${(name||'?').replace(/[<>&]/g,'')}</b><div class="pbeer">🍺 ${b} / ${TOT} sör</div><div class="pbar"><i style="width:${Math.round(b/TOT*100)}%"></i></div>${age==null?'':`<div class="page">helye: ${ago(age)}</div>`}</div></div>`};
+ window.__meCard=()=>{const p=ls('kt-photo'),n=ls('kt-name')||'Te';const av=p?`<span class="pav" style="border-color:#1a73e8"><img src="${p}" alt=""></span>`:`<span class="pav" style="background:#1a73e8;border-color:#1a73e8">${ini(n).replace(/[<>&]/g,'')}</span>`;return cardHTML(n+' (te)',av,VIS.size,null)};
  const mates={};let lastPush=0,skew=0,cnt=0;
  async function push(force){const st=window.__gpsState&&window.__gpsState();if(!st||!st.want||!st.pos)return;const n=ls('kt-name');if(!n){ask.style.display='grid';return}
   if(!force&&Date.now()-lastPush<55000)return;lastPush=Date.now();
-  const body={n,lat:+st.pos.ll[0].toFixed(5),lng:+st.pos.ll[1].toFixed(5),a:Math.round(st.pos.acc||0),t:{'.sv':'timestamp'}};if(ls('kt-photo'))body.pv=+ls('kt-pv');
-  try{let r=await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok&&body.pv){delete body.pv;await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}}catch(e){}}
+  const body={n,lat:+st.pos.ll[0].toFixed(5),lng:+st.pos.ll[1].toFixed(5),a:Math.round(st.pos.acc||0),t:{'.sv':'timestamp'}};if(ls('kt-photo'))body.pv=+ls('kt-pv');body.b=VIS.size;
+  try{let r=await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){delete body.pv;delete body.b;await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}}catch(e){}}
  async function pull(){if(document.hidden)return;let d=null;try{const r=await fetch(ROOM+'.json',{cache:'no-store'});if(!r.ok)throw 0;const sd=r.headers.get('date');if(sd)skew=Date.parse(sd)-Date.now();d=await r.json()||{}}catch(e){bar.textContent='Csoport: nincs kapcsolat';return}
   const now=Date.now()+skew;const seen=new Set();cnt=0;
   for(const [id,v] of Object.entries(d)){if(!v||typeof v.lat!=='number')continue;const age=now-(v.t||0);if(age>3*3600e3||id===uid)continue;cnt++;seen.add(id);
-   const old=age>10*60e3,ph=await photoOf(id,v.pv),html=ph?`<div class="mate ph${old?' old':''}" style="border-color:${col(id)};background:${col(id)}"><img src="${ph}" alt=""></div>`:`<div class="mate${old?' old':''}" style="background:${col(id)}">${ini(v.n).replace(/[<>&]/g,'')}</div>`,tip=(v.n||'?')+' · '+ago(age);
-   if(!mates[id]){mates[id]=L.marker([v.lat,v.lng],{zIndexOffset:1500,icon:L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})}).bindTooltip(tip,{direction:'top',offset:[0,-14]}).addTo(map)}
-   else{mates[id].setLatLng([v.lat,v.lng]).setIcon(L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})).setTooltipContent(tip)}}
+   const ph0=await photoOf(id,v.pv),av=ph0?`<span class="pav" style="border-color:${col(id)}"><img src="${ph0}" alt=""></span>`:`<span class="pav" style="background:${col(id)};border-color:${col(id)}">${ini(v.n).replace(/[<>&]/g,'')}</span>`,pc=cardHTML(v.n,av,typeof v.b==='number'?v.b:0,age);const old=age>10*60e3,ph=ph0,html=ph?`<div class="mate ph${old?' old':''}" style="border-color:${col(id)};background:${col(id)}"><img src="${ph}" alt=""></div>`:`<div class="mate${old?' old':''}" style="background:${col(id)}">${ini(v.n).replace(/[<>&]/g,'')}</div>`,tip=(v.n||'?')+' · '+ago(age);
+   if(!mates[id]){mates[id]=L.marker([v.lat,v.lng],{zIndexOffset:1500,icon:L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})}).bindPopup(pc,{closeButton:true,offset:[0,-12],className:'matepop'}).addTo(map)}
+   else{mates[id].setLatLng([v.lat,v.lng]).setIcon(L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})).setPopupContent(pc)}}
   for(const id of Object.keys(mates))if(!seen.has(id)){map.removeLayer(mates[id]);delete mates[id]}
   const st=window.__gpsState&&window.__gpsState();const me=st&&st.want;bar.textContent='👥 '+(cnt?cnt+' társ a térképen':'még senki más nincs a térképen')+(me?' · te is látszol':' · te nem látszol')}
  window.addEventListener('kt-pos',()=>{push(false)});
+ window.addEventListener('kt-vis',()=>{push(true)});
  window.addEventListener('kt-gpsoff',()=>{fetch(mine,{method:'DELETE'}).catch(()=>{});setTimeout(pull,800)});
  let first=true;window.addEventListener('kt-pos',()=>{if(first){first=false;if(ls('kt-name'))toast2('A helyed most látja a csoport. A GPS gombbal kapcsolhatod ki.');setTimeout(pull,1500)}});
  function toast2(m){const t=document.getElementById('gpstoast');if(!t)return;t.textContent=m;t.style.display='block';setTimeout(()=>{t.style.display='none'},4500)}
@@ -504,7 +509,7 @@ items.addEventListener('click',e=>{
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();push(true)}});
 })();
 items.addEventListener('change',e=>{
-  if(e.target.dataset.vis){const k=e.target.dataset.vis;e.target.checked?VIS.add(k):VIS.delete(k);try{localStorage.setItem(VKEY,JSON.stringify([...VIS]))}catch(x){}render();if(e.target.checked&&nextIdx>=0){const el=document.getElementById('s'+nextIdx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  if(e.target.dataset.vis){const k=e.target.dataset.vis;e.target.checked?VIS.add(k):VIS.delete(k);try{localStorage.setItem(VKEY,JSON.stringify([...VIS]))}catch(x){}window.dispatchEvent(new Event('kt-vis'));render();if(e.target.checked&&nextIdx>=0){const el=document.getElementById('s'+nextIdx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const sg=e.target.closest('.seg');if(!sg)return;const li=+sg.dataset.li,j=+sg.dataset.j,g=LEGS[li].segs[j],f=e.target.dataset.f,v=+e.target.value;
   if(f==='p'){g.p=v;g.a=firstStopNear(v,startPt(li,j));const nxt=LEGS[li].segs[j+1];g.b=bestAlight(v,g.a,nxt?sll(P[nxt.p].s[nxt.a]):STOPS[li+1].ll)}
   else if(f==='a'){g.a=v;if(g.b<=v)g.b=Math.min(v+1,P[g.p].s.length-1)}
