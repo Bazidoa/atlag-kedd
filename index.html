@@ -269,7 +269,10 @@ function drawStops(){stopL.clearLayers();if(map.getZoom()<15||!map.hasLayer(stop
 const stopsOn=L.layerGroup([stopL]).addTo(map);
 map.on('zoomend',()=>{restyle();drawStops()});map.on('moveend',drawStops);map.on('overlayadd overlayremove',drawStops);
 const idx={};STOPS.forEach((s,i)=>idx[s.k]=i);
-const fillL=L.geoJSON(window.DISTRICTS,{pane:'base0',interactive:false,style:f=>({stroke:false,fillColor:RC[STOPS[idx[f.properties.k]].r],fillOpacity:.2})}).addTo(map);
+let baseOp=.2;
+const fillL=L.geoJSON(window.DISTRICTS,{pane:'base0',interactive:false,style:f=>({stroke:false,fillColor:RC[STOPS[idx[f.properties.k]].r],fillOpacity:baseOp})}).addTo(map);
+// kipipált kerület: 30%-os zöld
+function paintDistricts(){fillL.eachLayer(l=>{const k=l.feature.properties.k,done=typeof VIS!=='undefined'&&VIS.has(k);l.setStyle(done?{fillColor:'#2f8a4a',fillOpacity:.3}:{fillColor:RC[STOPS[idx[k]].r],fillOpacity:baseOp})})}
 const bordL=L.geoJSON(window.DISTRICTS,{style:{color:'#1c2630',weight:3,opacity:.7,fillOpacity:0},
   onEachFeature:(f,l)=>{const i=idx[f.properties.k];
     l.bindTooltip(()=>`<b>${esc(f.properties.k)}. kerület</b> · ${i+1}. megálló<br>${esc(STOPS[i].n)}<br>${SIM?hm(SIM.stops[i].arr):''}`,{sticky:true});
@@ -287,7 +290,7 @@ const LC=L.control.layers(null,{'Utcák (BKK-vonalak mentén)':streetsL,'Duna':d
    const esri=L.tileLayer(ESRI,{maxZoom:19,attribution:'Tiles &copy; Esri'}).addTo(map);
    const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap közreműködők'});
    LC.addBaseLayer(esri,'Esri utcatérkép');LC.addBaseLayer(osm,'OpenStreetMap');
-   [streetsL,danubeL,stopsOn].forEach(l=>map.removeLayer(l));fillL.setStyle({fillOpacity:.14});
+   [streetsL,danubeL,stopsOn].forEach(l=>map.removeLayer(l));baseOp=.14;paintDistricts();
 };
  pr.src=ESRI.replace('{z}','11').replace('{y}','716').replace('{x}','1132');}
 function slice(pi,a,b){const p=P[pi],d0=p.d[a],d1=p.d[b],g=p.g,out=[sll(p.s[a])];for(const q of g){if(q[2]>d0&&q[2]<d1)out.push([q[0],q[1]])}out.push(sll(p.s[b]));return out}
@@ -366,6 +369,7 @@ let nextIdx=0;
 function render(){
   simulate();
   nextIdx=STOPS.findIndex(s=>!VIS.has(s.k));
+  paintDistricts();
   PINS.forEach((mk,i)=>{const el=mk.getElement&&mk.getElement();const pin=el&&el.querySelector('.pin');if(pin){pin.classList.toggle('done',VIS.has(STOPS[i].k));pin.textContent=VIS.has(STOPS[i].k)?'✓':STOPS[i].k}});
   const {stay,day}=SIM;let closed=0;
   document.getElementById('items').innerHTML=STOPS.map((s,i)=>{
