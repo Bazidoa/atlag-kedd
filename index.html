@@ -67,6 +67,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 .gpsd{font:600 12.5px Inter;color:#1a5fb4;margin:6px 0 0}.gpsd.here{color:#1d6b35;background:#dff2e4;border-radius:8px;padding:5px 9px;display:inline-block}
 #grpbar{position:absolute;left:54px;top:10px;z-index:1000;background:#fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.3);font:600 12px Inter,sans-serif;padding:5px 9px;color:#14212e;display:none}
 .mate{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Archivo,sans-serif;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}.mate.old{opacity:.45}
+#myphotoP img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:6px}.mate.ph{overflow:hidden;box-sizing:border-box}.mate img{width:24px!important;height:24px!important;border-radius:50%;object-fit:cover;display:block}.mate.ph{border-width:3px;border-style:solid}#nameask .ph{font:600 13px Inter;background:#eef1f4;color:#14212e;margin-right:6px}#nameask .prev img{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-left:6px}
 #nameask{position:absolute;inset:0;z-index:1300;background:rgba(20,33,46,.45);display:none;place-items:center}#nameask form{background:#fff;border-radius:12px;padding:16px;width:min(300px,86%);font:14px Inter,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)}#nameask input{width:100%;box-sizing:border-box;font:16px Inter;padding:8px;margin:8px 0 10px;border:1px solid #bbb;border-radius:8px}#nameask button{font:700 14px Inter;padding:8px 14px;border-radius:8px;border:0;background:#0b3a5c;color:#fff}
 .alt{margin-top:8px;padding:7px 10px;border:1px dashed #b9a66a;border-radius:9px;background:#fbf7ea;font-size:13px}.alt b{font:700 13px Archivo}.alt .addr{margin:2px 0 0;font-size:12.5px}
 .pin.b{background:#fff!important;color:#6b5d36;border:2px dashed #6b5d36;width:24px;height:24px;font-size:10px}
@@ -118,6 +119,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
     <button class="btn ghost" id="walkedit">Séták szerkesztése a térképen</button>
     <button class="btn ghost" id="reset">Alapterv visszaállítása</button>
     <label id="grpname" style="display:none">Neved a térképen<input id="myname" type="text" maxlength="20" placeholder="pl. Bala"></label>
+    <button class="btn ghost" id="myphoto" type="button" style="display:none"><span id="myphotoP"></span><span id="myphotoT">📷 Fotó</span></button><input id="photoin" type="file" accept="image/*" capture="user" hidden>
     <button class="btn ghost" id="grpclear" style="display:none">Csoport helyadatainak törlése</button>
     <button class="btn ghost" id="visreset" title="Minden kerület kipipálásának törlése"><span class="mugi" aria-hidden="true"></span><span id="visresetT">Kipipálások törlése</span></button>
   </div>
@@ -463,8 +465,18 @@ items.addEventListener('click',e=>{
  const nameIn=document.getElementById('myname');document.getElementById('grpname').style.display='';nameIn.value=ls('kt-name')||'';
  nameIn.addEventListener('change',()=>{const v=nameIn.value.trim().slice(0,20);ls('kt-name',v||null);push(true)});
  const bar=document.createElement('div');bar.id='grpbar';document.getElementById('map').appendChild(bar);bar.style.display='block';
- const ask=document.createElement('div');ask.id='nameask';ask.innerHTML='<form><b>Hogy hívjanak a térképen?</b><input maxlength="20" placeholder="pl. Bala" required><button>Mehet</button></form>';document.getElementById('map').appendChild(ask);
+ const ask=document.createElement('div');ask.id='nameask';ask.innerHTML='<form><b>Hogy hívjanak a térképen?</b><input maxlength="20" placeholder="pl. Bala" required><div style="margin:0 0 12px"><button type="button" class="ph">📷 Fotó (nem kötelező)</button><span class="prev"></span></div><button>Mehet</button></form>';document.getElementById('map').appendChild(ask);
  ask.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=ask.querySelector('input').value.trim().slice(0,20);if(!v)return;ls('kt-name',v);nameIn.value=v;ask.style.display='none';push(true)});
+ const PH=DB+'/photos/'+G;const photoIn=document.getElementById('photoin'),pbtn=document.getElementById('myphoto');pbtn.style.display='';
+ const showMine=()=>{const d=ls('kt-photo');const img=d?'<img src="'+d+'" alt="">':'';document.getElementById('myphotoP').innerHTML=img;document.getElementById('myphotoT').textContent=d?'Fotó cseréje':'📷 Fotó';ask.querySelector('.prev').innerHTML=img};showMine();
+ pbtn.addEventListener('click',()=>photoIn.click());ask.querySelector('.ph').addEventListener('click',()=>photoIn.click());
+ photoIn.addEventListener('change',()=>{const f=photoIn.files&&photoIn.files[0];photoIn.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+  im.onload=async()=>{const S=96,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.naturalWidth,im.naturalHeight);
+   x.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);let d=c.toDataURL('image/jpeg',.75);if(d.length>11500)d=c.toDataURL('image/jpeg',.5);
+   ls('kt-photo',d);ls('kt-pv',String(Date.now()));showMine();try{await fetch(PH+'/'+uid+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}catch(e){}push(true)};
+  im.onerror=()=>{URL.revokeObjectURL(url);toast2('Ezt a képet nem sikerült beolvasni.')};im.src=url});
+ const pcache={};async function photoOf(id,pv){if(!pv)return null;if(pcache[id]&&pcache[id].pv===pv)return pcache[id].d;pcache[id]={pv,d:pcache[id]?pcache[id].d:null};
+  try{const r=await fetch(PH+'/'+id+'.json',{cache:'no-store'});const d=await r.json();if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,'))pcache[id].d=d}catch(e){}return pcache[id].d}
  const COLS=['#2f8a4a','#7b3fa0','#d9730d','#0f7c8c','#b8336a','#5a6b1f','#3d5afe'];
  const col=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return COLS[h%COLS.length]};
  const ini=n=>{const p=(n||'?').trim().split(/\s+/);return((p[0]||'?')[0]+(p[1]?p[1][0]:(p[0][1]||''))).toUpperCase()};
@@ -472,11 +484,12 @@ items.addEventListener('click',e=>{
  const mates={};let lastPush=0,skew=0,cnt=0;
  async function push(force){const st=window.__gpsState&&window.__gpsState();if(!st||!st.want||!st.pos)return;const n=ls('kt-name');if(!n){ask.style.display='grid';return}
   if(!force&&Date.now()-lastPush<55000)return;lastPush=Date.now();
-  try{await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({n,lat:+st.pos.ll[0].toFixed(5),lng:+st.pos.ll[1].toFixed(5),a:Math.round(st.pos.acc||0),t:{'.sv':'timestamp'}})})}catch(e){}}
+  const body={n,lat:+st.pos.ll[0].toFixed(5),lng:+st.pos.ll[1].toFixed(5),a:Math.round(st.pos.acc||0),t:{'.sv':'timestamp'}};if(ls('kt-photo'))body.pv=+ls('kt-pv');
+  try{let r=await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok&&body.pv){delete body.pv;await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}}catch(e){}}
  async function pull(){if(document.hidden)return;let d=null;try{const r=await fetch(ROOM+'.json',{cache:'no-store'});if(!r.ok)throw 0;const sd=r.headers.get('date');if(sd)skew=Date.parse(sd)-Date.now();d=await r.json()||{}}catch(e){bar.textContent='Csoport: nincs kapcsolat';return}
   const now=Date.now()+skew;const seen=new Set();cnt=0;
   for(const [id,v] of Object.entries(d)){if(!v||typeof v.lat!=='number')continue;const age=now-(v.t||0);if(age>3*3600e3||id===uid)continue;cnt++;seen.add(id);
-   const old=age>10*60e3,html=`<div class="mate${old?' old':''}" style="background:${col(id)}">${ini(v.n).replace(/[<>&]/g,'')}</div>`,tip=(v.n||'?')+' · '+ago(age);
+   const old=age>10*60e3,ph=await photoOf(id,v.pv),html=ph?`<div class="mate ph${old?' old':''}" style="border-color:${col(id)};background:${col(id)}"><img src="${ph}" alt=""></div>`:`<div class="mate${old?' old':''}" style="background:${col(id)}">${ini(v.n).replace(/[<>&]/g,'')}</div>`,tip=(v.n||'?')+' · '+ago(age);
    if(!mates[id]){mates[id]=L.marker([v.lat,v.lng],{zIndexOffset:1500,icon:L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})}).bindTooltip(tip,{direction:'top',offset:[0,-14]}).addTo(map)}
    else{mates[id].setLatLng([v.lat,v.lng]).setIcon(L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})).setTooltipContent(tip)}}
   for(const id of Object.keys(mates))if(!seen.has(id)){map.removeLayer(mates[id]);delete mates[id]}
@@ -488,8 +501,8 @@ items.addEventListener('click',e=>{
  setInterval(()=>{push(false);pull()},60000);pull();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();push(true)}});
  const gc=document.getElementById('grpclear');gc.style.display='';let tm=null;
- gc.addEventListener('click',async()=>{if(!gc.classList.contains('arm')){gc.classList.add('arm');gc.textContent='Biztos? Mindenkiét törli';clearTimeout(tm);tm=setTimeout(()=>{gc.classList.remove('arm');gc.textContent='Csoport helyadatainak törlése'},3500);return}
-  clearTimeout(tm);gc.classList.remove('arm');try{const r=await fetch(ROOM+'.json',{cache:'no-store'});const d=await r.json()||{};await Promise.all(Object.keys(d).map(id=>fetch(ROOM+'/'+id+'.json',{method:'DELETE'})))}catch(e){}gc.textContent='Törölve ✓';setTimeout(()=>{gc.textContent='Csoport helyadatainak törlése'},2000);pull()});
+ gc.addEventListener('click',async()=>{if(!gc.classList.contains('arm')){gc.classList.add('arm');gc.textContent='Biztos? Mindenki helyét és fotóját törli';clearTimeout(tm);tm=setTimeout(()=>{gc.classList.remove('arm');gc.textContent='Csoport helyadatainak törlése'},3500);return}
+  clearTimeout(tm);gc.classList.remove('arm');try{const r=await fetch(ROOM+'.json',{cache:'no-store'});const d=await r.json()||{};await Promise.all(Object.keys(d).map(id=>fetch(ROOM+'/'+id+'.json',{method:'DELETE'})));const rp=await fetch(PH+'.json?shallow=true',{cache:'no-store'});const dp=await rp.json()||{};await Promise.all(Object.keys(dp).map(id=>fetch(PH+'/'+id+'.json',{method:'DELETE'})));ls('kt-photo',null);ls('kt-pv',null);showMine();for(const k in pcache)delete pcache[k]}catch(e){}gc.textContent='Törölve ✓';setTimeout(()=>{gc.textContent='Csoport helyadatainak törlése'},2000);pull()});
 })();
 items.addEventListener('change',e=>{
   if(e.target.dataset.vis){const k=e.target.dataset.vis;e.target.checked?VIS.add(k):VIS.delete(k);try{localStorage.setItem(VKEY,JSON.stringify([...VIS]))}catch(x){}render();if(e.target.checked&&nextIdx>=0){const el=document.getElementById('s'+nextIdx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
