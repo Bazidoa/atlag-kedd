@@ -60,11 +60,14 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 .dist{font:600 12px Inter;color:var(--mut)}
 .addr{color:var(--mut);font-size:13.5px;margin:4px 0 0}
 .note{font-size:13.5px;margin:6px 0 0}
-.mugi{display:inline-block;width:18px;height:20px;vertical-align:-5px;margin-right:6px}.mugi svg{width:18px;height:20px}#visreset.arm{background:#fbe0dc;border-color:#c8372d;color:#9b2a1f}
+.mugi{display:inline-block;width:18px;height:20px;vertical-align:-5px;margin-right:6px}.mugi svg{width:18px;height:20px}#visreset.arm,#grpclear.arm{background:#fbe0dc;border-color:#c8372d;color:#9b2a1f}
 .gpsbtn{width:34px;height:34px;display:grid;place-items:center;background:#fff;border:2px solid rgba(0,0,0,.2);border-radius:6px;cursor:pointer;padding:0;background-clip:padding-box}.gpsbtn svg{width:20px;height:20px}.gpsbtn.on{color:#1a73e8}.gpsbtn.follow{background:#1a73e8;color:#fff;border-color:#1a73e8}.gpsbtn.wait svg{animation:gpsp 1s infinite}@keyframes gpsp{50%{opacity:.3}}
 .gpsdot{width:16px;height:16px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 4px rgba(0,0,0,.4)}
 #gpstoast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:1200;background:#14212e;color:#fff;font:500 13px Inter,sans-serif;padding:9px 14px;border-radius:10px;max-width:86%;box-shadow:0 2px 10px rgba(0,0,0,.35);display:none;text-align:center}
 .gpsd{font:600 12.5px Inter;color:#1a5fb4;margin:6px 0 0}.gpsd.here{color:#1d6b35;background:#dff2e4;border-radius:8px;padding:5px 9px;display:inline-block}
+#grpbar{position:absolute;left:54px;top:10px;z-index:1000;background:#fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.3);font:600 12px Inter,sans-serif;padding:5px 9px;color:#14212e;display:none}
+.mate{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Archivo,sans-serif;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}.mate.old{opacity:.45}
+#nameask{position:absolute;inset:0;z-index:1300;background:rgba(20,33,46,.45);display:none;place-items:center}#nameask form{background:#fff;border-radius:12px;padding:16px;width:min(300px,86%);font:14px Inter,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.35)}#nameask input{width:100%;box-sizing:border-box;font:16px Inter;padding:8px;margin:8px 0 10px;border:1px solid #bbb;border-radius:8px}#nameask button{font:700 14px Inter;padding:8px 14px;border-radius:8px;border:0;background:#0b3a5c;color:#fff}
 .alt{margin-top:8px;padding:7px 10px;border:1px dashed #b9a66a;border-radius:9px;background:#fbf7ea;font-size:13px}.alt b{font:700 13px Archivo}.alt .addr{margin:2px 0 0;font-size:12.5px}
 .pin.b{background:#fff!important;color:#6b5d36;border:2px dashed #6b5d36;width:24px;height:24px;font-size:10px}
 .st{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:99px;margin-top:6px}
@@ -114,6 +117,8 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
     <label>Átszállási tartalék (p)<input id="buf" type="number" min="0" max="10" value="1"></label>
     <button class="btn ghost" id="walkedit">Séták szerkesztése a térképen</button>
     <button class="btn ghost" id="reset">Alapterv visszaállítása</button>
+    <label id="grpname" style="display:none">Neved a térképen<input id="myname" type="text" maxlength="20" placeholder="pl. Bala"></label>
+    <button class="btn ghost" id="grpclear" style="display:none">Csoport helyadatainak törlése</button>
     <button class="btn ghost" id="visreset" title="Minden kerület kipipálásának törlése"><span class="mugi" aria-hidden="true"></span><span id="visresetT">Kipipálások törlése</span></button>
   </div>
   </div>
@@ -432,7 +437,7 @@ items.addEventListener('click',e=>{
   else{dot.setLatLng(ll);acc.setLatLng(ll).setRadius(a)}
   if(follow){if(first){map.setView(ll,Math.max(map.getZoom(),16));first=false}else map.panTo(ll,{animate:true})}
   if(a>150&&first===false&&!onPos.warned){onPos.warned=1;toast('A helyadat még pontatlan (±'+Math.round(a)+' m), pár másodperc múlva pontosodik.')}
-  setBtn();card()}
+  setBtn();card();window.dispatchEvent(new Event('kt-pos'))}
  function onErr(e){const inFrame=(()=>{try{return window.top!==window}catch(x){return true}})();
   if(e.code===1)toast(inFrame?'Itt (a Claude-on belül) a böngésző nem enged helymeghatározást. Nyisd meg az oldalt a GitHubos címen: bazidoa.github.io/atlag-kedd':'A helymeghatározás le van tiltva. Engedélyezd a böngésző/telefon beállításaiban, majd próbáld újra.',8000);
   else if(e.code===3)toast('Nem jött GPS-jel időben, még próbálkozom…');else toast('Nem sikerült a helymeghatározás.');
@@ -440,12 +445,51 @@ items.addEventListener('click',e=>{
  function startWatch(){if(watch!==null)return;watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:10000,timeout:20000})}
  function stopWatch(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}}
  function start(){if(!('geolocation' in navigator)||!window.isSecureContext){toast('Ez a böngésző itt nem támogatja a helymeghatározást.');return}want=true;follow=true;first=true;startWatch();if(pos){map.setView(pos.ll,Math.max(map.getZoom(),16));first=false}setBtn();if(!pos)toast('Helymeghatározás…',2500)}
- function stop(){want=false;follow=false;stopWatch();if(dot){map.removeLayer(dot);map.removeLayer(acc);dot=acc=null}pos=null;setBtn();card()}
+ function stop(){want=false;follow=false;stopWatch();if(dot){map.removeLayer(dot);map.removeLayer(acc);dot=acc=null}pos=null;setBtn();card();window.dispatchEvent(new Event('kt-gpsoff'))}
+ window.__gpsState=()=>({want,pos});
  const C=L.Control.extend({options:{position:'topleft'},onAdd(){const b=L.DomUtil.create('button','gpsbtn');b.type='button';b.innerHTML=ICON;b.setAttribute('aria-label','Hol vagyok?');L.DomEvent.disableClickPropagation(b);
   L.DomEvent.on(b,'click',e=>{L.DomEvent.stop(e);if(!want)start();else if(!follow){follow=true;if(pos)map.setView(pos.ll,Math.max(map.getZoom(),16));setBtn()}else stop()});btn=b;setBtn();return b}});
  map.addControl(new C());
  map.on('dragstart',()=>{if(follow){follow=false;setBtn()}});
  document.addEventListener('visibilitychange',()=>{if(!want)return;if(document.hidden)stopWatch();else startWatch()});
+})();
+/* ---- Csoport: egymás helye a térképen (Firebase Realtime Database, REST) ---- */
+(()=>{const DB='https://atlag-kedd-default-rtdb.europe-west1.firebasedatabase.app';
+ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+ const hm=(location.hash||'').match(/[#&]g=([A-Za-z0-9]{16,64})/);if(hm)ls('kt-group',hm[1]);
+ const G=ls('kt-group');if(!G)return;
+ let uid=ls('kt-uid');if(!uid){uid=Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>(b%36).toString(36)).join('');ls('kt-uid',uid)}
+ const ROOM=DB+'/rooms/'+G;const mine=ROOM+'/'+uid+'.json';
+ const nameIn=document.getElementById('myname');document.getElementById('grpname').style.display='';nameIn.value=ls('kt-name')||'';
+ nameIn.addEventListener('change',()=>{const v=nameIn.value.trim().slice(0,20);ls('kt-name',v||null);push(true)});
+ const bar=document.createElement('div');bar.id='grpbar';document.getElementById('map').appendChild(bar);bar.style.display='block';
+ const ask=document.createElement('div');ask.id='nameask';ask.innerHTML='<form><b>Hogy hívjanak a térképen?</b><input maxlength="20" placeholder="pl. Bala" required><button>Mehet</button></form>';document.getElementById('map').appendChild(ask);
+ ask.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=ask.querySelector('input').value.trim().slice(0,20);if(!v)return;ls('kt-name',v);nameIn.value=v;ask.style.display='none';push(true)});
+ const COLS=['#2f8a4a','#7b3fa0','#d9730d','#0f7c8c','#b8336a','#5a6b1f','#3d5afe'];
+ const col=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return COLS[h%COLS.length]};
+ const ini=n=>{const p=(n||'?').trim().split(/\s+/);return((p[0]||'?')[0]+(p[1]?p[1][0]:(p[0][1]||''))).toUpperCase()};
+ const ago=ms=>{const m=Math.round(ms/60000);return m<1?'most':m<60?m+' perce':Math.floor(m/60)+' órája'};
+ const mates={};let lastPush=0,skew=0,cnt=0;
+ async function push(force){const st=window.__gpsState&&window.__gpsState();if(!st||!st.want||!st.pos)return;const n=ls('kt-name');if(!n){ask.style.display='grid';return}
+  if(!force&&Date.now()-lastPush<55000)return;lastPush=Date.now();
+  try{await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({n,lat:+st.pos.ll[0].toFixed(5),lng:+st.pos.ll[1].toFixed(5),a:Math.round(st.pos.acc||0),t:{'.sv':'timestamp'}})})}catch(e){}}
+ async function pull(){if(document.hidden)return;let d=null;try{const r=await fetch(ROOM+'.json',{cache:'no-store'});if(!r.ok)throw 0;const sd=r.headers.get('date');if(sd)skew=Date.parse(sd)-Date.now();d=await r.json()||{}}catch(e){bar.textContent='Csoport: nincs kapcsolat';return}
+  const now=Date.now()+skew;const seen=new Set();cnt=0;
+  for(const [id,v] of Object.entries(d)){if(!v||typeof v.lat!=='number')continue;const age=now-(v.t||0);if(age>3*3600e3||id===uid)continue;cnt++;seen.add(id);
+   const old=age>10*60e3,html=`<div class="mate${old?' old':''}" style="background:${col(id)}">${ini(v.n).replace(/[<>&]/g,'')}</div>`,tip=(v.n||'?')+' · '+ago(age);
+   if(!mates[id]){mates[id]=L.marker([v.lat,v.lng],{zIndexOffset:1500,icon:L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})}).bindTooltip(tip,{direction:'top',offset:[0,-14]}).addTo(map)}
+   else{mates[id].setLatLng([v.lat,v.lng]).setIcon(L.divIcon({className:'',html,iconSize:[30,30],iconAnchor:[15,15]})).setTooltipContent(tip)}}
+  for(const id of Object.keys(mates))if(!seen.has(id)){map.removeLayer(mates[id]);delete mates[id]}
+  const st=window.__gpsState&&window.__gpsState();const me=st&&st.want;bar.textContent='👥 '+(cnt?cnt+' társ a térképen':'még senki más nincs a térképen')+(me?' · te is látszol':' · te nem látszol')}
+ window.addEventListener('kt-pos',()=>{push(false)});
+ window.addEventListener('kt-gpsoff',()=>{fetch(mine,{method:'DELETE'}).catch(()=>{});setTimeout(pull,800)});
+ let first=true;window.addEventListener('kt-pos',()=>{if(first){first=false;if(ls('kt-name'))toast2('A helyed most látja a csoport. A GPS gombbal kapcsolhatod ki.');setTimeout(pull,1500)}});
+ function toast2(m){const t=document.getElementById('gpstoast');if(!t)return;t.textContent=m;t.style.display='block';setTimeout(()=>{t.style.display='none'},4500)}
+ setInterval(()=>{push(false);pull()},60000);pull();
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();push(true)}});
+ const gc=document.getElementById('grpclear');gc.style.display='';let tm=null;
+ gc.addEventListener('click',async()=>{if(!gc.classList.contains('arm')){gc.classList.add('arm');gc.textContent='Biztos? Mindenkiét törli';clearTimeout(tm);tm=setTimeout(()=>{gc.classList.remove('arm');gc.textContent='Csoport helyadatainak törlése'},3500);return}
+  clearTimeout(tm);gc.classList.remove('arm');try{const r=await fetch(ROOM+'.json',{cache:'no-store'});const d=await r.json()||{};await Promise.all(Object.keys(d).map(id=>fetch(ROOM+'/'+id+'.json',{method:'DELETE'})))}catch(e){}gc.textContent='Törölve ✓';setTimeout(()=>{gc.textContent='Csoport helyadatainak törlése'},2000);pull()});
 })();
 items.addEventListener('change',e=>{
   if(e.target.dataset.vis){const k=e.target.dataset.vis;e.target.checked?VIS.add(k):VIS.delete(k);try{localStorage.setItem(VKEY,JSON.stringify([...VIS]))}catch(x){}render();if(e.target.checked&&nextIdx>=0){const el=document.getElementById('s'+nextIdx);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}return}
