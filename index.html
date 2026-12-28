@@ -18,6 +18,8 @@ h1{font:800 clamp(22px,3vw,34px)/1.05 Archivo,sans-serif;margin:0 0 6px;text-wra
 header p{margin:0;color:#cfe0ee;max-width:900px;font-size:14px}
 .hrow{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 #hdrtoggle{flex:none;min-height:36px;padding:6px 11px;font-size:13px}
+header:not(.min) .summin{display:none}header.min .sum{display:none}
+.summin{display:flex;align-items:center;gap:12px;margin-top:6px;font:500 13px Inter,sans-serif;min-width:0}.summin .cnt{flex:none;font:700 15px Inter;white-space:nowrap}.summin .nx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.summin .nx b{font-weight:700}
 header.min{padding-top:10px;padding-bottom:8px}
 header.min #hbody{display:none}
 header.min h1{font-size:18px;margin:0}
@@ -126,6 +128,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
   </div>
   </div>
   <div class="sum" id="sum"></div>
+  <div class="summin" id="summin"></div>
 </header>
 <main>
   <div id="map" style="position:relative"><div id="editbanner">Séta-szerkesztés: húzd a szürke pöttyöket új töréspontért, a fehéreket mozgatáshoz; dupla kattintás töröl.</div></div>
@@ -384,7 +387,7 @@ const VKEY='kt-visited';let VIS;try{VIS=new Set(JSON.parse(localStorage.getItem(
 let nextIdx=0;
 function render(){
   simulate();
-  nextIdx=STOPS.findIndex(s=>!VIS.has(s.k));
+  {let last=-1;STOPS.forEach((s,i)=>{if(VIS.has(s.k))last=i});nextIdx=last+1<STOPS.length?last+1:-1}
   paintDistricts();
   PINS.forEach((mk,i)=>{const el=mk.getElement&&mk.getElement();const pin=el&&el.querySelector('.pin');if(pin){pin.classList.toggle('done',VIS.has(STOPS[i].k));pin.textContent=VIS.has(STOPS[i].k)?'✓':STOPS[i].k}});
   const {stay,day}=SIM;let closed=0;
@@ -397,6 +400,7 @@ function render(){
     <label class="vis" title="${dn?'Megvolt — kattints a visszavonáshoz':'Kattints, ha megvolt a sör'}"><input type="checkbox" data-vis="${esc(s.k)}"${dn?' checked':''} aria-label="${esc(s.k)}. kerület: megvolt a sör">${dn?MUG1:MUG0}</label>${i<STOPS.length-1?`<div class="tog" aria-expanded="${legOpen.has(i)}"><span class="car">${legOpen.has(i)?'▾':'▸'}</span> Továbbjutás · indulás <b>${hm(SIM.legs[i].leave)}</b></div>`:''}</article>${i<STOPS.length-1&&legOpen.has(i)?legHTML(i):''}`}).join('');
   const end=SIM.stops[STOPS.length-1].arr,late=end>1440;
   document.getElementById('sum').innerHTML=`<div class="${late?'warn':''}"><b>${hm(end)}</b>érkezés az utolsó kocsmába</div><div><b>${Math.floor(SIM.travel/60)} ó ${Math.round(SIM.travel%60)} p</b>úton</div><div><b>${Math.round(SIM.wait)} p</b>várakozás átszálláskor</div>${closed?`<div class="warn"><b>${closed}</b>nyitvatartási ütközés (${DAYS[day]})</div>`:''}${SIM.missing?`<div class="warn"><b>${SIM.missing}</b>nem közlekedő járat</div>`:''}<div><b>${VIS.size}/${STOPS.length}</b>kocsma megvolt</div>`;
+  {const n=nextIdx>=0?STOPS[nextIdx]:null;document.getElementById('summin').innerHTML=`<span class="cnt">🍺 ${VIS.size}/${STOPS.length}</span><span class="nx">${n?`Következő: <b>${n.k}. ker.</b> · ${esc(n.n)}`:'<b>Mind megvan! 🎉</b>'}</span>`}
   drawRoute();
 }
 const rerender=()=>render();
