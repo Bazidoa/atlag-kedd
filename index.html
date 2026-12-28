@@ -270,9 +270,9 @@ const stopsOn=L.layerGroup([stopL]).addTo(map);
 map.on('zoomend',()=>{restyle();drawStops()});map.on('moveend',drawStops);map.on('overlayadd overlayremove',drawStops);
 const idx={};STOPS.forEach((s,i)=>idx[s.k]=i);
 let baseOp=.2;
-const fillL=L.geoJSON(window.DISTRICTS,{pane:'base0',interactive:false,style:f=>({stroke:false,fillColor:RC[STOPS[idx[f.properties.k]].r],fillOpacity:baseOp})}).addTo(map);
+const fillL=L.geoJSON(window.DISTRICTS,{pane:'base0',interactive:false,style:f=>({stroke:false,fillColor:'#7d8792',fillOpacity:baseOp})}).addTo(map);
 // kipipált kerület: 30%-os zöld
-function paintDistricts(){fillL.eachLayer(l=>{const k=l.feature.properties.k,done=typeof VIS!=='undefined'&&VIS.has(k);l.setStyle(done?{fillColor:'#2f8a4a',fillOpacity:.3}:{fillColor:RC[STOPS[idx[k]].r],fillOpacity:baseOp})})}
+function paintDistricts(){fillL.eachLayer(l=>{const k=l.feature.properties.k,done=typeof VIS!=='undefined'&&VIS.has(k);l.setStyle(done?{fillColor:'#2f8a4a',fillOpacity:.3}:{fillColor:'#7d8792',fillOpacity:baseOp})})}
 const bordL=L.geoJSON(window.DISTRICTS,{style:{color:'#1c2630',weight:3,opacity:.7,fillOpacity:0},
   onEachFeature:(f,l)=>{const i=idx[f.properties.k];
     l.bindTooltip(()=>`<b>${esc(f.properties.k)}. kerület</b> · ${i+1}. megálló<br>${esc(STOPS[i].n)}<br>${SIM?hm(SIM.stops[i].arr):''}`,{sticky:true});
@@ -282,7 +282,7 @@ const labL=L.layerGroup(window.DISTRICTS.features.map(f=>L.marker(L.geoJSON(f).g
 const routeL=L.layerGroup().addTo(map), editL=L.layerGroup().addTo(map);
 const PINS=[];STOPS.forEach((s,i)=>{const mk=L.marker(s.ll,{zIndexOffset:1000,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${RC[s.r]}">${esc(s.k)}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),title:s.k+'. ker – '+s.n}).addTo(map);mk.on('click',()=>select(i,true));PINS.push(mk)});
 map.fitBounds(bordL.getBounds(),{padding:[10,10]});restyle();window.__map=map;window.__riv=riv1;
-const LC=L.control.layers(null,{'Utcák (BKK-vonalak mentén)':streetsL,'Duna':danubeL,'Megállónevek (közelről)':stopsOn,'Kerülethatárok':bordL,'Kitöltés gyűrű szerint':fillL,'Kerületszámok':labL,'Útvonal':routeL},{position:'topright',collapsed:true}).addTo(map);
+const LC=L.control.layers(null,{'Utcák (BKK-vonalak mentén)':streetsL,'Duna':danubeL,'Megállónevek (közelről)':stopsOn,'Kerülethatárok':bordL,'Kerület-kitöltés':fillL,'Kerületszámok':labL,'Útvonal':routeL},{position:'topright',collapsed:true}).addTo(map);
 
 // Ha a böngésző eléri a térképszervert (pl. GitHub Pagesen), valódi utcatérkép kerül alá; az artifactban marad a saját háttér.
 {const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
