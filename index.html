@@ -125,7 +125,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- Adatok: stops.json, lines.json, tt-*.json, districts.json, streets.json (BKK-nyomvonalakból), danube.json (kerülethatárokból). Kerülethatárok: © OpenStreetMap közreműködők (ODbL), github.com/tamasmrton/bp_map. Menetrend: BKK GTFS. -->
-<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":6,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":103,"a":0,"b":4}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":8,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":18}],"w":[]},{"segs":[{"p":66,"a":19,"b":24},{"p":226,"a":20,"b":24}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[{"p":6,"a":7,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
+<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":29}],"w":[]},{"segs":[{"p":146,"a":0,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":18,"b":26}],"w":[]},{"segs":[{"p":202,"a":3,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":6,"b":12},{"p":365,"a":18,"b":23}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":103,"a":0,"b":4}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":9,"b":13}],"w":[]},{"segs":[{"p":58,"a":4,"b":14}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":18}],"w":[]},{"segs":[{"p":66,"a":19,"b":24},{"p":226,"a":20,"b":24}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[{"p":6,"a":7,"b":11}],"w":[]},{"segs":[],"w":[]}];</script>
 <script>
 function run(){
 const D=(a,b)=>[a*60,b*60];
@@ -142,7 +142,7 @@ const STOPS=[
  {k:'XV',r:0,n:'Zöldpont Pizzéria – Cafe',a:'1156 Budapest, Páskomliget utca 10.',ll:[47.5460,19.1381],h:[D(11,22),D(11,22),D(11,22),D(11,22),D(11,22),D(11,22),D(11,22)],note:'Az Újpalotai vásárcsarnok mellett: kb. 110 m a 69-es villamos Vásárcsarnok végállomásától, 250 m a buszmegállótól.'},
  {k:'IV',r:0,n:'Központ Bisztró',a:'1042 Budapest, Szent István tér 1. (Újpest-Központ M)',ll:[47.5598,19.0925],h:[D(8,22),D(8,22),D(8,22),D(8,22),D(8,24),D(10,24),D(10,22)],note:'Inkább bisztró, de csapolt sör van. A 196A-s busszal egyenesen az Újpest-központ végállomásig mentek, onnan pár perc séta. A nyitvatartás régebbi forrásból — a hely 2025 végén új üzemeltetőhöz került.',alt:{n:'The Bros',a:'1042 Budapest, Árpád út 85.',ll:[47.5594,19.0913],note:'Smash burgerező a bisztró szomszédságában, kb. 220 m a metrótól. Nyitvatartást nem találtam.'}},
  {k:'III',r:0,n:'Kis Dreher Söröző',a:'Harrer Pál utca, Óbuda (Fő tér mellett)',ll:[47.5398,19.0447],note:'Apró, télen-nyáron működő kocsma a Fő tér mellett.'},
- {k:'II',r:0,n:'Bambi Presszó',a:'1027 Budapest, Frankel Leó út 2–4.',ll:[47.5151,19.0364],note:'Legendás retró presszó a Margit híd budai lábánál.'},
+ {k:'II',r:0,n:'Calgary Antik Drinkbár',a:'1023 Budapest, Frankel Leó út 24.',ll:[47.5174,19.0368],note:'Régiségbolt és kocsma egyben, 1993 óta, Vicky nénivel. Csak este nyit – a pontos nyitást nem találtam, érdemes előtte rákérdezni.',alt:{n:'Bem Mozi',a:'1027 Budapest, Margit körút 5/B',ll:[47.5128,19.0380],h:'hétköznap 15–01',note:'Mozibár a Margit híd budai hídfőjénél, a villamosmegállótól pár lépés.'}},
  {k:'XII',r:0,n:'Tik-Tak Presszó',a:'1126 Budapest, Böszörményi út 17/c',ll:[47.5003,19.0168],h:Array(7).fill(D(9,22)),note:'Olcsó csapolt sör, öreg presszóhangulat, a Déli pályaudvartól pár perc.'},
  {k:'I',r:1,n:'Mátra Borozó',a:'1011 Budapest, Corvin tér 1. (Fő utca)',ll:[47.5041,19.0391],h:[null,D(15,24),D(12,24),D(12,24),D(12,24),D(15,24),null],note:'Vasárnap és hétfőn zárva — akkor keress helyet a Batthyány tér környékén.'},
  {k:'IX',r:1,n:'Élesztőház',a:'1094 Budapest, Tűzoltó utca 22.',ll:[47.4842,19.0738],h:[D(15,25),D(15,26),D(15,26),D(15,27),D(15,27),D(15,27),D(15,25)],note:'Kézműves-sör központ, sok csap. Csak 15 órától nyit.'},
@@ -211,7 +211,7 @@ function plan(a,b,t0,day,buf){
 }
 
 // --- állapot
-const KEY='kt14-legs';
+const KEY='kt15-legs';
 let LEGS;try{LEGS=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(LEGS)||LEGS.length!==STOPS.length-1)LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LEGS))}catch(e){}};
