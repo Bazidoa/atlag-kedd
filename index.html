@@ -60,6 +60,8 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 .dist{font:600 12px Inter;color:var(--mut)}
 .addr{color:var(--mut);font-size:13.5px;margin:4px 0 0}
 .note{font-size:13.5px;margin:6px 0 0}
+.alt{margin-top:8px;padding:7px 10px;border:1px dashed #b9a66a;border-radius:9px;background:#fbf7ea;font-size:13px}.alt b{font:700 13px Archivo}.alt .addr{margin:2px 0 0;font-size:12.5px}
+.pin.b{background:#fff!important;color:#6b5d36;border:2px dashed #6b5d36;width:24px;height:24px;font-size:10px}
 .st{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:99px;margin-top:6px}
 .ok{background:#dff2e4;color:#1d6b35}.no{background:#fbe0dc;color:#9b2a1f}.unk{background:#eee9dc;color:#6b5d36}
 .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:13px}
@@ -136,7 +138,7 @@ const STOPS=[
  {k:'XIX',r:0,n:'Kispest, Kossuth tér környéke',z:1,a:'Üllői út – Kossuth tér (50-es villamos megálló)',ll:[47.4578,19.1452],note:'Alternatíva: Wekerle Söröző, Kós Károly tér (10 perc séta a Határ úttól).'},
  {k:'XVIII',r:0,n:'St. Lőrinc Sörkert',a:'1183 Budapest, Balassa Bálint utca 2–10. (Lőrinc piac, Szarvas csárda tér)',ll:[47.4410,19.1858],h:[D(6,23),D(6,23),D(6,23),D(6,23),D(6,27),D(6,27),D(10,23)],note:'Régi lőrinci törzshely a Szent Lőrinc piac Üllői út felőli oldalán, terasszal, csocsóval, darts-szal. Az 50-es villamos megállója mellett.'},
  {k:'XVII',r:0,n:'Újlak Söröző',a:'1173 Budapest, Újlak utca 7. (Bakancsos utca megálló mellett)',ll:[47.4818,19.2429],note:'Közvetlenül a Bakancsos utca megálló mellett: ide érkeztek a 198-assal, és innen indul a 46-os is Cinkota felé. Nyitvatartást nem találtam.'},
- {k:'XVI',r:0,n:'Kalóz Burger & More',a:'1162 Budapest, Hermina Sport- és Szabadidőpark (Szlovák út, Állás utca)',ll:[47.5299,19.1944],note:'Az Állás utca buszmegállótól kb. 60 m, a Szilas-patak menti parkban. Főleg kültéri ülőhelyek, néhány fedett asztallal – télen érdemes előtte rákérdezni, nyitva vannak-e. Nyitvatartást nem találtam.'},
+ {k:'XVI',r:0,n:'Kalóz Burger & More',a:'1162 Budapest, Hermina Sport- és Szabadidőpark (Szlovák út, Állás utca)',ll:[47.5299,19.1944],note:'Az Állás utca buszmegállótól kb. 60 m, a Szilas-patak menti parkban. Főleg kültéri ülőhelyek, néhány fedett asztallal – télen érdemes előtte rákérdezni, nyitva vannak-e. Nyitvatartást nem találtam.',alt:{n:'Netovább Söröző',a:'1162 Budapest, Timur utca 4.',ll:[47.5318,19.1888],h:'kedden 7–21',note:'A Timur utca megállónál (46, 175, 31-es busz), kb. 450 m-re a Kalóz Burgertől. Ide mehettek, ha a Kalóz zárva van.'}},
  {k:'XV',r:0,n:'Újpalota, Nyírpalota út környéke',z:1,a:'Nyírpalota út – Fő tér',ll:[47.5468,19.1424],note:'A 46-os busz végállomása.'},
  {k:'IV',r:0,n:'Központ Bisztró',a:'1042 Budapest, Szent István tér 1. (Újpest-Központ M)',ll:[47.5598,19.0925],h:[D(8,22),D(8,22),D(8,22),D(8,22),D(8,24),D(10,24),D(10,22)],note:'Inkább bisztró, de csapolt sör van. A nyitvatartás régebbi forrásból — a hely 2025 végén új üzemeltetőhöz került.'},
  {k:'III',r:0,n:'Kis Dreher Söröző',a:'Harrer Pál utca, Óbuda (Fő tér mellett)',ll:[47.5398,19.0447],note:'Apró, télen-nyáron működő kocsma a Fő tér mellett.'},
@@ -280,7 +282,7 @@ const bordL=L.geoJSON(window.DISTRICTS,{style:{color:'#1c2630',weight:3,opacity:
     l.on('click',()=>{if(!walkEdit)select(i,true)})}}).addTo(map);
 const labL=L.layerGroup(window.DISTRICTS.features.map(f=>L.marker(L.geoJSON(f).getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:'',html:`<div class="dlab">${esc(f.properties.k)}</div>`,iconSize:[44,18],iconAnchor:[22,-8]})})));
 const routeL=L.layerGroup().addTo(map), editL=L.layerGroup().addTo(map);
-const PINS=[];STOPS.forEach((s,i)=>{const mk=L.marker(s.ll,{zIndexOffset:1000,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${RC[s.r]}">${esc(s.k)}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),title:s.k+'. ker – '+s.n}).addTo(map);mk.on('click',()=>select(i,true));PINS.push(mk)});
+const PINS=[];STOPS.forEach((s,i)=>{const mk=L.marker(s.ll,{zIndexOffset:1000,icon:L.divIcon({className:'',html:`<div class="pin" style="background:${RC[s.r]}">${esc(s.k)}</div>`,iconSize:[30,30],iconAnchor:[15,15]}),title:s.k+'. ker – '+s.n}).addTo(map);mk.on('click',()=>select(i,true));PINS.push(mk);if(s.alt)L.marker(s.alt.ll,{zIndexOffset:900,icon:L.divIcon({className:'',html:`<div class="pin b">B</div>`,iconSize:[28,28],iconAnchor:[14,14]}),title:s.k+'. ker – B: '+s.alt.n}).addTo(map).on('click',()=>select(i,true))});
 map.fitBounds(bordL.getBounds(),{padding:[10,10]});restyle();window.__map=map;window.__riv=riv1;
 const LC=L.control.layers(null,{'Utcák (BKK-vonalak mentén)':streetsL,'Duna':danubeL,'Megállónevek (közelről)':stopsOn,'Kerülethatárok':bordL,'Kerület-kitöltés':fillL,'Kerületszámok':labL,'Útvonal':routeL},{position:'topright',collapsed:true}).addTo(map);
 
@@ -376,7 +378,7 @@ function render(){
     const arr=SIM.stops[i].arr,dep=i<STOPS.length-1?SIM.legs[i].leave:arr+stay;const [cls,txt]=status(s,arr,dep,day);if(cls==='no')closed++;
     const dn=VIS.has(s.k),nx=i===nextIdx;
     return `<article class="stop${dn?' done':''}${nx?' next':''}" id="s${i}" data-i="${i}"><h3><span class="num" style="background:${dn?'#2f8a4a':RC[s.r]}">${dn?'✓':i+1}</span><span>${esc(s.n)}${nx?'<span class="nexttag">következő</span>':''}<br><span class="dist">${esc(s.k)}. kerület</span></span><span class="time">${hm(arr)}${i<STOPS.length-1?'–'+hm(dep).replace('⁺¹',''):''}</span></h3>
-    <p class="addr">${esc(s.a)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}<span class="st ${cls}">${esc(txt)}</span>
+    <p class="addr">${esc(s.a)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}<span class="st ${cls}">${esc(txt)}</span>${s.alt?`<div class="alt"><b>B opció: ${esc(s.alt.n)}</b><p class="addr">${esc(s.alt.a)}${s.alt.h?' · '+esc(s.alt.h):''}</p>${s.alt.note?`<p class="addr">${esc(s.alt.note)}</p>`:''}</div>`:''}
     <div class="links"><a href="${gpin(s)}" target="_blank" rel="noopener">${s.z?'Kocsmák a környéken':'Megnyitás térképen'}</a></div>
     <label class="vis" title="${dn?'Megvolt — kattints a visszavonáshoz':'Kattints, ha megvolt a sör'}"><input type="checkbox" data-vis="${esc(s.k)}"${dn?' checked':''} aria-label="${esc(s.k)}. kerület: megvolt a sör">${dn?MUG1:MUG0}</label>${i<STOPS.length-1?`<div class="tog" aria-expanded="${legOpen.has(i)}"><span class="car">${legOpen.has(i)?'▾':'▸'}</span> Továbbjutás · indulás <b>${hm(SIM.legs[i].leave)}</b></div>`:''}</article>${i<STOPS.length-1&&legOpen.has(i)?legHTML(i):''}`}).join('');
   const end=SIM.stops[STOPS.length-1].arr,late=end>1440;
