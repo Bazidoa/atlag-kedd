@@ -142,7 +142,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- Adatok: stops.json, lines.json, tt-*.json, districts.json, streets.json (BKK-nyomvonalakból), danube.json (kerülethatárokból). Kerülethatárok: © OpenStreetMap közreműködők (ODbL), github.com/tamasmrton/bp_map. Menetrend: BKK GTFS. -->
-<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":27}],"w":[]},{"segs":[{"p":146,"a":2,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":17,"b":26}],"w":[]},{"segs":[{"p":202,"a":4,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":4,"b":13},{"p":430,"a":0,"b":4}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4}],"w":[]},{"segs":[{"p":542,"a":14,"b":16}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":8,"b":13}],"w":[]},{"segs":[{"p":169,"a":0,"b":2}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":17}],"w":[]},{"segs":[{"p":24,"a":2,"b":6},{"p":135,"a":10,"b":13}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[],"w":[]},{"segs":[],"w":[]}];</script>
+<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":27}],"w":[]},{"segs":[{"p":146,"a":2,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":17,"b":26}],"w":[]},{"segs":[{"p":202,"a":4,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":4,"b":13},{"p":430,"a":0,"b":4}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4}],"w":[]},{"segs":[{"p":542,"a":14,"b":16}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":8,"b":13}],"w":[]},{"segs":[{"p":169,"a":0,"b":2}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":17}],"w":[]},{"segs":[{"p":24,"a":2,"b":5}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[],"w":[]},{"segs":[],"w":[]}];</script>
 <script>
 function run(){
 const D=(a,b)=>[a*60,b*60];
@@ -166,7 +166,6 @@ const STOPS=[
  {k:'IX',r:1,n:'Élesztőház',a:'1094 Budapest, Tűzoltó utca 22.',ll:[47.4842,19.0738],h:[D(15,25),D(15,26),D(15,26),D(15,27),D(15,27),D(15,27),D(15,25)],note:'Kézműves-sör központ, sok csap. Csak 15 órától nyit.'},
  {k:'X',r:1,n:'Szöglet Presszó',a:'1101 Budapest, Könyves Kálmán körút 17. (Népliget M mellett)',ll:[47.4757,19.1003],note:'Presszó a Népligeti metró- és buszállomásnál. Innen az 1-es villamos visz tovább Zuglóba. Nyitvatartást nem találtam.'},
  {k:'XIV',r:1,n:'Stifler Garden',a:'1143 Budapest, Stefánia út 1. (Sportaréna mellett)',ll:[47.5027,19.1042],note:'Étterem-kert a Papp László Sportaréna mellett, több terasszal. Kb. 5 perc séta az 1-es villamos Puskás Ferenc Stadion megállójától. Nyitvatartást nem találtam.',alt:{n:'Tücsök Sörkert',a:'1143 Budapest, Stefánia út 29.',ll:[47.5066,19.0985],h:'kedden 11–23',note:'Kertes kocsma szerb konyhával, kb. 700 m-re a Stifler Gardentől a Stefánia úton.'}},
- {k:'XIII',r:1,n:'Megálló',a:'1132 Budapest, Váci út 34. (Lehel tér)',ll:[47.5180,19.0620],h:[D(12,25),D(12,25),D(12,26),D(12,26),D(12,26),D(12,26),D(12,24)],alt:{n:'Íjász Söröző',a:'1132 Budapest, Váci út 8.',ll:[47.5114,19.0578],h:'kedden 13–02',note:'Söröző-pizzéria két szinten, sok biliárd- és csocsóasztallal, a Nyugati pályaudvar mellett (M3 Nyugati pu.).'}},
  {k:'V',r:2,n:'Ibolya Espresso',a:'1053 Budapest, Ferenciek tere 5.',ll:[47.4935,19.0560],h:[D(11,24),D(11,24),D(11,24.5),D(11,25),D(11,26),D(11,24.5),D(11,24)],note:'1968 óta működő retró presszó-söröző.'},
  {k:'VI',r:2,n:'Cheers Pub',a:'1065 Budapest, Nagymező utca 35.',ll:[47.5049,19.0585],h:[D(15,25),D(15,25),D(15,25),D(15,25),D(15,27),D(16,27),D(16,24)],note:'Olcsó italok, a Nagymező utcában a Zichy Jenő utca közelében.',alt:{n:'Kiadó Kocsma',a:'1066 Budapest, Jókai tér 3.',ll:[47.5045,19.0612],note:'Kb. 250 m-re a Cheers Pubtól, a Jókai téren.'}},
  {k:'VII',r:2,n:'Kisüzem',a:'1077 Budapest, Kis Diófa utca 2. (Klauzál tér)',ll:[47.4987,19.0659],h:[D(12,25),D(12,25),D(12,25),D(12,26),D(12,26),D(12,26),D(12,25)],note:'Klauzál téri kocsma, innen kb. 12 perc séta a Hintalóig.'},
@@ -177,6 +176,7 @@ const RC=['#0b3a5c','#e8a317','#c8372d'];
 const TYPE={0:'villamos',1:'metró',3:'busz',11:'troli',109:'HÉV',4:'hajó'};
 const DAYS=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];
 const sid=s=>s.id||s.k;
+const doneN=()=>STOPS.filter(s=>VIS.has(sid(s))).length;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hm=m=>{m=Math.round(m);let d=m>=1440?'⁺¹':'';m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+d};
 const ky=111320,kx=111320*Math.cos(47.5*Math.PI/180);
@@ -230,7 +230,7 @@ function plan(a,b,t0,day,buf){
 }
 
 // --- állapot
-const KEY='kt20-legs';
+const KEY='kt21-legs';
 let LEGS;try{LEGS=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(LEGS)||LEGS.length!==STOPS.length-1)LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LEGS))}catch(e){}};
@@ -401,8 +401,8 @@ function render(){
     <div class="links"><a href="${gpin(s)}" target="_blank" rel="noopener">${s.z?'Kocsmák a környéken':'Megnyitás térképen'}</a></div>
     <label class="vis" title="${dn?'Megvolt — kattints a visszavonáshoz':'Kattints, ha megvolt a sör'}"><input type="checkbox" data-vis="${esc(sid(s))}"${dn?' checked':''} aria-label="${esc(s.k)}. kerület: megvolt a sör">${dn?MUG1:MUG0}</label>${i<STOPS.length-1?`<div class="tog" aria-expanded="${legOpen.has(i)}"><span class="car">${legOpen.has(i)?'▾':'▸'}</span> Továbbjutás · indulás <b>${hm(SIM.legs[i].leave)}</b></div>`:''}</article>${i<STOPS.length-1&&legOpen.has(i)?legHTML(i):''}`}).join('');
   const end=SIM.stops[STOPS.length-1].arr,late=end>1440;
-  document.getElementById('sum').innerHTML=`<div class="${late?'warn':''}"><b>${hm(end)}</b>érkezés az utolsó kocsmába</div><div><b>${Math.floor(SIM.travel/60)} ó ${Math.round(SIM.travel%60)} p</b>úton</div><div><b>${Math.round(SIM.wait)} p</b>várakozás átszálláskor</div>${closed?`<div class="warn"><b>${closed}</b>nyitvatartási ütközés (${DAYS[day]})</div>`:''}${SIM.missing?`<div class="warn"><b>${SIM.missing}</b>nem közlekedő járat</div>`:''}<div><b>${VIS.size}/${STOPS.length}</b>kocsma megvolt</div>`;
-  {const n=nextIdx>=0?STOPS[nextIdx]:null;document.getElementById('summin').innerHTML=`<span class="cnt">🍺 ${VIS.size}/${STOPS.length}</span><span class="nx">${n?`Következő: <b>${n.k}. ker.</b> · ${esc(n.n)}`:'<b>Mind megvan! 🎉</b>'}</span>`}
+  document.getElementById('sum').innerHTML=`<div class="${late?'warn':''}"><b>${hm(end)}</b>érkezés az utolsó kocsmába</div><div><b>${Math.floor(SIM.travel/60)} ó ${Math.round(SIM.travel%60)} p</b>úton</div><div><b>${Math.round(SIM.wait)} p</b>várakozás átszálláskor</div>${closed?`<div class="warn"><b>${closed}</b>nyitvatartási ütközés (${DAYS[day]})</div>`:''}${SIM.missing?`<div class="warn"><b>${SIM.missing}</b>nem közlekedő járat</div>`:''}<div><b>${doneN()}/${STOPS.length}</b>kocsma megvolt</div>`;
+  {const n=nextIdx>=0?STOPS[nextIdx]:null;document.getElementById('summin').innerHTML=`<span class="cnt">🍺 ${doneN()}/${STOPS.length}</span><span class="nx">${n?`Következő: <b>${n.k}. ker.</b> · ${esc(n.n)}`:'<b>Mind megvan! 🎉</b>'}</span>`}
   drawRoute();
 }
 const rerender=()=>render();
@@ -425,7 +425,7 @@ items.addEventListener('click',e=>{
   if(e.target.closest('a,select,button,.ed,.vis'))return;const a=e.target.closest('.stop');if(a){const i=+a.dataset.i;if(i<STOPS.length-1){legOpen.has(i)?legOpen.delete(i):legOpen.add(i);render()}select(i,false)}
 });
 (()=>{const b=document.getElementById('visreset'),t=document.getElementById('visresetT');if(!b)return;b.querySelector('.mugi').innerHTML=MUG1;let tm=null;
- b.addEventListener('click',()=>{if(!VIS.size){t.textContent='Nincs mit törölni';clearTimeout(tm);tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800);return}
+ b.addEventListener('click',()=>{if(!doneN()){t.textContent='Nincs mit törölni';clearTimeout(tm);tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800);return}
   if(!b.classList.contains('arm')){b.classList.add('arm');t.textContent='Biztos? Kattints újra';clearTimeout(tm);tm=setTimeout(()=>{b.classList.remove('arm');t.textContent='Kipipálások törlése'},3500);return}
   clearTimeout(tm);b.classList.remove('arm');VIS.clear();try{localStorage.setItem(VKEY,JSON.stringify([]))}catch(x){}window.dispatchEvent(new Event('kt-vis'));render();t.textContent='Törölve ✓';tm=setTimeout(()=>{t.textContent='Kipipálások törlése'},1800)})})();
 /* ---- GPS: saját pozíció ---- */
@@ -444,7 +444,7 @@ items.addEventListener('click',e=>{
  function meIcon(){let p=null;try{p=localStorage.getItem('kt-photo')}catch(e){}return p?L.divIcon({className:'',html:'<div class="gpsme"><img src="'+p+'" alt=""></div>',iconSize:[36,36],iconAnchor:[18,18]}):L.divIcon({className:'',html:'<div class="gpsdot"></div>',iconSize:[16,16],iconAnchor:[8,8]})}
  window.addEventListener('kt-photo',()=>{if(dot)dot.setIcon(meIcon())});
  function onPos(p){const ll=[p.coords.latitude,p.coords.longitude],a=p.coords.accuracy||0;if(!pos&&toastEl.textContent.startsWith('Helymeg')){toastEl.style.display='none'}pos={ll,acc:a};
-  if(!dot){dot=L.marker(ll,{pane:'gps',keyboard:false,icon:meIcon()}).addTo(map);dot.bindPopup(()=>window.__meCard?window.__meCard():`<div class="pcard"><div><div class="pbeer">🍺 ${VIS.size} / ${STOPS.length} sör</div></div></div>`,{offset:[0,-14],className:'matepop'});acc=L.circle(ll,{pane:'gps',radius:a,color:'#1a73e8',weight:1,opacity:.5,fillColor:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(map)}
+  if(!dot){dot=L.marker(ll,{pane:'gps',keyboard:false,icon:meIcon()}).addTo(map);dot.bindPopup(()=>window.__meCard?window.__meCard():`<div class="pcard"><div><div class="pbeer">🍺 ${doneN()} / ${STOPS.length} sör</div></div></div>`,{offset:[0,-14],className:'matepop'});acc=L.circle(ll,{pane:'gps',radius:a,color:'#1a73e8',weight:1,opacity:.5,fillColor:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(map)}
   else{dot.setLatLng(ll);acc.setLatLng(ll).setRadius(a)}
   if(follow){if(first){map.setView(ll,Math.max(map.getZoom(),16));first=false}else map.panTo(ll,{animate:true})}
   if(a>150&&first===false&&!onPos.warned){onPos.warned=1;toast('A helyadat még pontatlan (±'+Math.round(a)+' m), pár másodperc múlva pontosodik.')}
@@ -492,11 +492,11 @@ items.addEventListener('click',e=>{
  const ago=ms=>{const m=Math.round(ms/60000);return m<1?'most':m<60?m+' perce':Math.floor(m/60)+' órája'};
  const TOT=STOPS.length;
  const cardHTML=(name,av,b,age)=>{b=Math.max(0,Math.min(TOT,b|0));return `<div class="pcard">${av}<div><b>${(name||'?').replace(/[<>&]/g,'')}</b><div class="pbeer">🍺 ${b} / ${TOT} sör</div><div class="pbar"><i style="width:${Math.round(b/TOT*100)}%"></i></div>${age==null?'':`<div class="page">helye: ${ago(age)}</div>`}</div></div>`};
- window.__meCard=()=>{const p=ls('kt-photo'),n=ls('kt-name')||'Te';const av=p?`<span class="pav" style="border-color:#1a73e8"><img src="${p}" alt=""></span>`:`<span class="pav" style="background:#1a73e8;border-color:#1a73e8">${ini(n).replace(/[<>&]/g,'')}</span>`;return cardHTML(n+' (te)',av,VIS.size,null)};
+ window.__meCard=()=>{const p=ls('kt-photo'),n=ls('kt-name')||'Te';const av=p?`<span class="pav" style="border-color:#1a73e8"><img src="${p}" alt=""></span>`:`<span class="pav" style="background:#1a73e8;border-color:#1a73e8">${ini(n).replace(/[<>&]/g,'')}</span>`;return cardHTML(n+' (te)',av,doneN(),null)};
  const mates={};let lastPush=0,skew=0,cnt=0;
  async function push(force){const st=window.__gpsState&&window.__gpsState();if(!st||!st.want||!st.pos)return;const n=ls('kt-name');if(!n){ask.style.display='grid';return}
   if(!force&&Date.now()-lastPush<55000)return;lastPush=Date.now();
-  const body={n,lat:+st.pos.ll[0].toFixed(5),lng:+st.pos.ll[1].toFixed(5),a:Math.round(st.pos.acc||0),t:{'.sv':'timestamp'}};if(ls('kt-photo'))body.pv=+ls('kt-pv');body.b=VIS.size;
+  const body={n,lat:+st.pos.ll[0].toFixed(5),lng:+st.pos.ll[1].toFixed(5),a:Math.round(st.pos.acc||0),t:{'.sv':'timestamp'}};if(ls('kt-photo'))body.pv=+ls('kt-pv');body.b=doneN();
   try{let r=await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){delete body.pv;delete body.b;await fetch(mine,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}}catch(e){}}
  async function pull(){if(document.hidden)return;let d=null;try{const r=await fetch(ROOM+'.json',{cache:'no-store'});if(!r.ok)throw 0;const sd=r.headers.get('date');if(sd)skew=Date.parse(sd)-Date.now();d=await r.json()||{}}catch(e){bar.textContent='Csoport: nincs kapcsolat';return}
   const now=Date.now()+skew;const seen=new Set();cnt=0;
