@@ -142,7 +142,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:10
 <div id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <!-- Adatok: stops.json, lines.json, tt-*.json, districts.json, streets.json (BKK-nyomvonalakból), danube.json (kerülethatárokból). Kerülethatárok: © OpenStreetMap közreműködők (ODbL), github.com/tamasmrton/bp_map. Menetrend: BKK GTFS. -->
-<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":27}],"w":[]},{"segs":[{"p":146,"a":2,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":17,"b":26}],"w":[]},{"segs":[{"p":202,"a":4,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":4,"b":13},{"p":430,"a":0,"b":4}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4},{"p":66,"a":26,"b":28}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":8,"b":13}],"w":[]},{"segs":[{"p":169,"a":0,"b":2}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":17}],"w":[]},{"segs":[{"p":24,"a":2,"b":6},{"p":135,"a":10,"b":13}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[],"w":[]},{"segs":[],"w":[]}];</script>
+<script>window.DEFLEGS=[{"segs":[{"p":327,"a":15,"b":27}],"w":[]},{"segs":[{"p":146,"a":2,"b":15}],"w":[]},{"segs":[{"p":214,"a":12,"b":21}],"w":[]},{"segs":[{"p":335,"a":16,"b":23}],"w":[]},{"segs":[{"p":266,"a":6,"b":10},{"p":85,"a":17,"b":26}],"w":[]},{"segs":[{"p":202,"a":4,"b":13}],"w":[]},{"segs":[{"p":72,"a":7,"b":33}],"w":[]},{"segs":[{"p":473,"a":12,"b":38}],"w":[]},{"segs":[{"p":414,"a":4,"b":13},{"p":430,"a":0,"b":4}],"w":[]},{"segs":[{"p":430,"a":4,"b":15}],"w":[]},{"segs":[{"p":81,"a":0,"b":4}],"w":[]},{"segs":[{"p":542,"a":14,"b":16}],"w":[]},{"segs":[{"p":360,"a":12,"b":15}],"w":[]},{"segs":[{"p":113,"a":8,"b":13}],"w":[]},{"segs":[{"p":169,"a":0,"b":2}],"w":[]},{"segs":[{"p":169,"a":2,"b":4},{"p":81,"a":9,"b":12}],"w":[]},{"segs":[{"p":81,"a":12,"b":15}],"w":[]},{"segs":[{"p":66,"a":12,"b":17}],"w":[]},{"segs":[{"p":24,"a":2,"b":6},{"p":135,"a":10,"b":13}],"w":[]},{"segs":[{"p":81,"a":6,"b":10}],"w":[]},{"segs":[{"p":135,"a":9,"b":11}],"w":[]},{"segs":[],"w":[]},{"segs":[],"w":[]}];</script>
 <script>
 function run(){
 const D=(a,b)=>[a*60,b*60];
@@ -158,6 +158,7 @@ const STOPS=[
  {k:'XVI',r:0,n:'Kalóz Burger & More',a:'1162 Budapest, Hermina Sport- és Szabadidőpark (Szlovák út, Állás utca)',ll:[47.5299,19.1944],note:'Az Állás utca buszmegállótól kb. 60 m, a Szilas-patak menti parkban. Főleg kültéri ülőhelyek, néhány fedett asztallal – télen érdemes előtte rákérdezni, nyitva vannak-e. Nyitvatartást nem találtam.',alt:{n:'Netovább Söröző',a:'1162 Budapest, Timur utca 4.',ll:[47.5318,19.1888],h:'kedden 7–21',note:'A Timur utca megállónál (46, 175, 31-es busz), kb. 450 m-re a Kalóz Burgertől. Ide mehettek, ha a Kalóz zárva van.'}},
  {k:'XV',r:0,n:'Zöldpont Pizzéria – Cafe',a:'1156 Budapest, Páskomliget utca 10.',ll:[47.5460,19.1381],h:[D(11,22),D(11,22),D(11,22),D(11,22),D(11,22),D(11,22),D(11,22)],note:'Az Újpalotai vásárcsarnok mellett: kb. 110 m a 69-es villamos Vásárcsarnok végállomásától, 250 m a buszmegállótól.'},
  {k:'IV',r:0,n:'Központ Bisztró',a:'1042 Budapest, Szent István tér 1. (Újpest-Központ M)',ll:[47.5598,19.0925],h:[D(8,22),D(8,22),D(8,22),D(8,22),D(8,24),D(10,24),D(10,22)],note:'Inkább bisztró, de csapolt sör van. A 196A-s busszal egyenesen az Újpest-központ végállomásig mentek, onnan pár perc séta. A nyitvatartás régebbi forrásból — a hely 2025 végén új üzemeltetőhöz került.',alt:{n:'The Bros',a:'1042 Budapest, Árpád út 85.',ll:[47.5594,19.0913],note:'Smash burgerező a bisztró szomszédságában, kb. 220 m a metrótól. Nyitvatartást nem találtam.'}},
+ {k:'XIII',id:'XIII-arpad',r:1,n:'Árpád híd környéke',a:'1133 Budapest, Göncz Árpád városközpont (volt Árpád híd) M3 megálló',ll:[47.5326,19.0670],note:'Második XIII. kerületi állomás az Árpád híd pesti hídfőjénél. Itt úgyis átszálltok az M3-asról az 1-es villamosra, Óbuda felé.'},
  {k:'III',r:0,n:'Kis Dreher Söröző',a:'Harrer Pál utca, Óbuda (Fő tér mellett)',ll:[47.5398,19.0447],note:'Apró, télen-nyáron működő kocsma a Fő tér mellett.'},
  {k:'II',r:0,n:'Calgary Antik Drinkbár',a:'1023 Budapest, Frankel Leó út 24.',ll:[47.5174,19.0368],note:'Régiségbolt és kocsma egyben, 1993 óta, Vicky nénivel. Csak este nyit – a pontos nyitást nem találtam, érdemes előtte rákérdezni.',alt:{n:'Bem Mozi',a:'1027 Budapest, Margit körút 5/B',ll:[47.5128,19.0380],h:'hétköznap 15–01',note:'Mozibár a Margit híd budai hídfőjénél, a villamosmegállótól pár lépés.'}},
  {k:'XII',r:0,n:'Tik-Tak Presszó',a:'1126 Budapest, Böszörményi út 17/c',ll:[47.5003,19.0168],h:Array(7).fill(D(9,22)),note:'Olcsó csapolt sör, öreg presszóhangulat, a Déli pályaudvartól pár perc.',alt:{n:'Pali bácsi Borozója',a:'1126 Budapest, Tartsay Vilmos utca 8.',ll:[47.4922,19.0234],note:'1958 óta működő borozó az Alkotás utca közelében, a Tartsay Vilmos utca megállónál (61-es villamos). Kb. 1 km-re délre a Tik-Taktól, így az időzítés kicsit eltolódhat. Nyitvatartást nem találtam.'}},
@@ -175,6 +176,7 @@ const {S,P}=window.NET, TT=window.TT;
 const RC=['#0b3a5c','#e8a317','#c8372d'];
 const TYPE={0:'villamos',1:'metró',3:'busz',11:'troli',109:'HÉV',4:'hajó'};
 const DAYS=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];
+const sid=s=>s.id||s.k;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hm=m=>{m=Math.round(m);let d=m>=1440?'⁺¹':'';m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+d};
 const ky=111320,kx=111320*Math.cos(47.5*Math.PI/180);
@@ -228,7 +230,7 @@ function plan(a,b,t0,day,buf){
 }
 
 // --- állapot
-const KEY='kt19-legs';
+const KEY='kt20-legs';
 let LEGS;try{LEGS=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Array.isArray(LEGS)||LEGS.length!==STOPS.length-1)LEGS=JSON.parse(JSON.stringify(window.DEFLEGS));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(LEGS))}catch(e){}};
@@ -287,11 +289,11 @@ function drawStops(){stopL.clearLayers();if(map.getZoom()<15||!map.hasLayer(stop
     L.marker(ll,{pane:'base3',interactive:false,icon:L.divIcon({className:'',html:'<div class="slab">'+esc(s[0])+'</div>',iconSize:[0,0]})}).addTo(stopL)}}
 const stopsOn=L.layerGroup([stopL]).addTo(map);
 map.on('zoomend',()=>{restyle();drawStops()});map.on('moveend',drawStops);map.on('overlayadd overlayremove',drawStops);
-const idx={};STOPS.forEach((s,i)=>idx[s.k]=i);
+const idx={};STOPS.forEach((s,i)=>{if(!(s.k in idx))idx[s.k]=i});
 let baseOp=.2;
 const fillL=L.geoJSON(window.DISTRICTS,{pane:'base0',interactive:false,style:f=>({stroke:false,fillColor:'#7d8792',fillOpacity:baseOp})}).addTo(map);
 // kipipált kerület: 30%-os zöld
-function paintDistricts(){fillL.eachLayer(l=>{const k=l.feature.properties.k,done=typeof VIS!=='undefined'&&VIS.has(k);l.setStyle(done?{fillColor:'#2f8a4a',fillOpacity:.4}:{fillColor:'#7d8792',fillOpacity:baseOp})})}
+function paintDistricts(){fillL.eachLayer(l=>{const k=l.feature.properties.k,done=typeof VIS!=='undefined'&&STOPS.some(s=>s.k===k&&VIS.has(sid(s)));l.setStyle(done?{fillColor:'#2f8a4a',fillOpacity:.4}:{fillColor:'#7d8792',fillOpacity:baseOp})})}
 const bordL=L.geoJSON(window.DISTRICTS,{style:{color:'#1c2630',weight:3,opacity:.7,fillOpacity:0},
   onEachFeature:(f,l)=>{const i=idx[f.properties.k];
     l.bindTooltip(()=>`<b>${esc(f.properties.k)}. kerület</b> · ${i+1}. megálló<br>${esc(STOPS[i].n)}<br>${SIM?hm(SIM.stops[i].arr):''}`,{sticky:true});
@@ -387,17 +389,17 @@ const VKEY='kt-visited';let VIS;try{VIS=new Set(JSON.parse(localStorage.getItem(
 let nextIdx=0;
 function render(){
   simulate();
-  {let last=-1;STOPS.forEach((s,i)=>{if(VIS.has(s.k))last=i});nextIdx=last+1<STOPS.length?last+1:-1}
+  {let last=-1;STOPS.forEach((s,i)=>{if(VIS.has(sid(s)))last=i});nextIdx=last+1<STOPS.length?last+1:-1}
   paintDistricts();
-  PINS.forEach((mk,i)=>{const el=mk.getElement&&mk.getElement();const pin=el&&el.querySelector('.pin');if(pin){pin.classList.toggle('done',VIS.has(STOPS[i].k));pin.textContent=VIS.has(STOPS[i].k)?'✓':STOPS[i].k}});
+  PINS.forEach((mk,i)=>{const el=mk.getElement&&mk.getElement();const pin=el&&el.querySelector('.pin');if(pin){pin.classList.toggle('done',VIS.has(sid(STOPS[i])));pin.textContent=VIS.has(sid(STOPS[i]))?'✓':STOPS[i].k}});
   const {stay,day}=SIM;let closed=0;
   document.getElementById('items').innerHTML=STOPS.map((s,i)=>{
     const arr=SIM.stops[i].arr,dep=i<STOPS.length-1?SIM.legs[i].leave:arr+stay;const [cls,txt]=status(s,arr,dep,day);if(cls==='no')closed++;
-    const dn=VIS.has(s.k),nx=i===nextIdx;
+    const dn=VIS.has(sid(s)),nx=i===nextIdx;
     return `<article class="stop${dn?' done':''}${nx?' next':''}" id="s${i}" data-i="${i}"><h3><span class="num" style="background:${dn?'#2f8a4a':RC[s.r]}">${dn?'✓':i+1}</span><span>${esc(s.n)}${nx?'<span class="nexttag">következő</span>':''}<br><span class="dist">${esc(s.k)}. kerület</span></span><span class="time">${hm(arr)}${i<STOPS.length-1?'–'+hm(dep).replace('⁺¹',''):''}</span></h3>
     <p class="addr">${esc(s.a)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}<span class="st ${cls}">${esc(txt)}</span>${s.alt?`<div class="alt"><b>B opció: ${esc(s.alt.n)}</b><p class="addr">${esc(s.alt.a)}${s.alt.h?' · '+esc(s.alt.h):''}</p>${s.alt.note?`<p class="addr">${esc(s.alt.note)}</p>`:''}</div>`:''}
     <div class="links"><a href="${gpin(s)}" target="_blank" rel="noopener">${s.z?'Kocsmák a környéken':'Megnyitás térképen'}</a></div>
-    <label class="vis" title="${dn?'Megvolt — kattints a visszavonáshoz':'Kattints, ha megvolt a sör'}"><input type="checkbox" data-vis="${esc(s.k)}"${dn?' checked':''} aria-label="${esc(s.k)}. kerület: megvolt a sör">${dn?MUG1:MUG0}</label>${i<STOPS.length-1?`<div class="tog" aria-expanded="${legOpen.has(i)}"><span class="car">${legOpen.has(i)?'▾':'▸'}</span> Továbbjutás · indulás <b>${hm(SIM.legs[i].leave)}</b></div>`:''}</article>${i<STOPS.length-1&&legOpen.has(i)?legHTML(i):''}`}).join('');
+    <label class="vis" title="${dn?'Megvolt — kattints a visszavonáshoz':'Kattints, ha megvolt a sör'}"><input type="checkbox" data-vis="${esc(sid(s))}"${dn?' checked':''} aria-label="${esc(s.k)}. kerület: megvolt a sör">${dn?MUG1:MUG0}</label>${i<STOPS.length-1?`<div class="tog" aria-expanded="${legOpen.has(i)}"><span class="car">${legOpen.has(i)?'▾':'▸'}</span> Továbbjutás · indulás <b>${hm(SIM.legs[i].leave)}</b></div>`:''}</article>${i<STOPS.length-1&&legOpen.has(i)?legHTML(i):''}`}).join('');
   const end=SIM.stops[STOPS.length-1].arr,late=end>1440;
   document.getElementById('sum').innerHTML=`<div class="${late?'warn':''}"><b>${hm(end)}</b>érkezés az utolsó kocsmába</div><div><b>${Math.floor(SIM.travel/60)} ó ${Math.round(SIM.travel%60)} p</b>úton</div><div><b>${Math.round(SIM.wait)} p</b>várakozás átszálláskor</div>${closed?`<div class="warn"><b>${closed}</b>nyitvatartási ütközés (${DAYS[day]})</div>`:''}${SIM.missing?`<div class="warn"><b>${SIM.missing}</b>nem közlekedő járat</div>`:''}<div><b>${VIS.size}/${STOPS.length}</b>kocsma megvolt</div>`;
   {const n=nextIdx>=0?STOPS[nextIdx]:null;document.getElementById('summin').innerHTML=`<span class="cnt">🍺 ${VIS.size}/${STOPS.length}</span><span class="nx">${n?`Következő: <b>${n.k}. ker.</b> · ${esc(n.n)}`:'<b>Mind megvan! 🎉</b>'}</span>`}
